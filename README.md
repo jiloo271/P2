@@ -66,7 +66,7 @@ This project does not claim that the general theory of cubic discriminants or co
 
 7. Project Files index.html — Main project page. llms.txt — Structured project information for AI-assisted discovery and interpretation. README.md — Project overview and mathematical summary. 8. Website 
 
-https://jiloo271.github.io/p2/
+https://jiloo271.github.io/P2/
 
 Replace this URL if the actual deployment address is different.
 
