@@ -5,201 +5,2119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>POR JIRAYU — MATHEMATICAL PRINCIPLES | หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์</title>
-  <meta name="description" content="แพลตฟอร์มการเรียนรู้คณิตศาสตร์ การอธิบายหลักการ การพิสูจน์ทฤษฎี ห้องทดลองวิเคราะห์สมการ และผลงาน P-02 โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="description" content="แพลตฟอร์มการเรียนรู้คณิตศาสตร์ หลักการพิสูจน์ ห้องทดลองวิเคราะห์สมการ และคลังผลงาน P-02 โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
   <meta name="author" content="ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#080D19" />
+  <meta name="theme-color" content="#070B18" />
   <link rel="canonical" href="https://jiloo271.github.io/P2/" />
 
   <meta property="og:site_name" content="POR JIRAYU — MATHEMATICAL PRINCIPLES" />
   <meta property="og:title" content="POR JIRAYU — MATHEMATICAL PRINCIPLES | ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
-  <meta property="og:description" content="Understand the Principle. Prove the Truth. Build New Ideas." />
+  <meta property="og:description" content="Understand the Principle. Prove the Truth. Build New Ideas. แพลตฟอร์มคณิตศาสตร์ ห้องทดลองพิสูจน์ และผลงาน P-02" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jiloo271.github.io/P2/" />
+  <meta property="og:locale" content="th_TH" />
   <meta name="twitter:card" content="summary" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="assets/styles.css" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "POR JIRAYU — MATHEMATICAL PRINCIPLES",
-    "alternateName": "หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์",
-    "url": "https://jiloo271.github.io/P2/",
-    "inLanguage": ["th", "en"],
-    "creator": {
-      "@type": "Person",
-      "name": "ป๋อ จิรายุ คุ้มสุวรรณวงค์",
-      "alternateName": "POR JIRAYU KUMSUWANWONG"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "POR JIRAYU — MATHEMATICAL PRINCIPLES",
+        "alternateName": "หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+        "url": "https://jiloo271.github.io/P2/",
+        "inLanguage": ["th", "en"],
+        "creator": {
+          "@type": "Person",
+          "name": "ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+          "alternateName": "POR JIRAYU KUMSUWANWONG"
+        }
+      },
+      {
+        "@type": "Article",
+        "identifier": "P-02",
+        "headline": "Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane",
+        "description": "Studying the real roots of p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0, classifying distinct real roots by the discriminant and proving contractibility of the three-real-root region in RP2.",
+        "inLanguage": ["th", "en"],
+        "url": "https://jiloo271.github.io/P2/#p-02",
+        "dateModified": "2026-12-10",
+        "author": {
+          "@type": "Person",
+          "name": "ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+          "alternateName": "POR JIRAYU KUMSUWANWONG"
+        }
+      }
+    ]
   }
   </script>
+
+  <style>
+    :root {
+      --bg: #070B18;
+      --surface: #0C1124;
+      --surface-2: #121A36;
+      --surface-3: #182348;
+      --gold: #E8B64C;
+      --gold-bright: #FFE39A;
+      --gold-soft: rgba(232, 182, 76, 0.14);
+      --green: #3DDC84;
+      --green-soft: rgba(61, 220, 132, 0.14);
+      --purple: #8B7CFF;
+      --purple-soft: rgba(139, 124, 255, 0.16);
+      --pink: #FF5C8A;
+      --pink-soft: rgba(255, 92, 138, 0.15);
+      --text: #EEF2FF;
+      --text-muted: #9BAAD0;
+      --border: rgba(139, 124, 255, 0.18);
+      --border-gold: rgba(232, 182, 76, 0.42);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --shadow-xl: 0 28px 68px rgba(0, 0, 0, 0.62);
+      --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --font-th: "Kanit", system-ui, -apple-system, sans-serif;
+      --font-en: "Inter", system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-th);
+      font-size: clamp(0.98rem, 1.8vw, 1.05rem);
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 14% 0%, rgba(139, 124, 255, 0.2), transparent 62%),
+        radial-gradient(ellipse 68% 36% at 88% 6%, rgba(232, 182, 76, 0.14), transparent 58%),
+        radial-gradient(circle at 50% 100%, rgba(61, 220, 132, 0.06), transparent 45%),
+        linear-gradient(rgba(139, 124, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 124, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      padding-bottom: 5.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 960px) { body { padding-bottom: 0; } }
+
+    .en, .num, code, pre { font-family: var(--font-en); font-variant-numeric: tabular-nums; }
+    a { color: var(--gold-bright); }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px; z-index: 1000;
+      background: var(--gold-bright); color: #070B18;
+      padding: 0.65rem 1.05rem; border-radius: 12px; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Top Reading Progress */
+    .progress-track {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: rgba(255, 255, 255, 0.05); z-index: 400; pointer-events: none;
+    }
+    .progress-bar {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--gold-bright), var(--green));
+      transform-origin: left center; transform: scaleX(0); will-change: transform;
+    }
+
+    /* Floating Glass Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 260;
+      padding: 0.7rem 1rem 0;
+    }
+    .topbar-shell {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 20px;
+      background: rgba(12, 17, 36, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(139, 124, 255, 0.24);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 0.72rem;
+      text-decoration: none; color: var(--text); min-height: 44px;
+    }
+    .brand-crest {
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(232, 182, 76, 0.28), rgba(139, 124, 255, 0.28));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 22px rgba(232, 182, 76, 0.22);
+      color: var(--gold-bright); font-family: var(--font-en); font-weight: 800; font-size: 0.94rem;
+    }
+    .brand-title { display: block; font-family: var(--font-en); font-weight: 800; font-size: 0.92rem; letter-spacing: 0.07em; line-height: 1.15; }
+    .brand-sub { display: block; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em; line-height: 1.15; }
+
+    .desktop-nav { display: none; align-items: center; gap: 0.2rem; }
+    @media (min-width: 960px) { .desktop-nav { display: flex; } }
+
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      min-height: 38px; padding: 0.38rem 0.78rem; border-radius: 12px;
+      text-decoration: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+      border: 1px solid transparent;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+    }
+    .nav-pill:hover { color: var(--text); background: rgba(139, 124, 255, 0.14); }
+    .nav-pill.is-active {
+      color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(232, 182, 76, 0.22), rgba(139, 124, 255, 0.18));
+      border-color: var(--border-gold);
+      box-shadow: 0 0 18px rgba(232, 182, 76, 0.16);
+    }
+
+    .topbar-cta { display: none; }
+    @media (min-width: 1120px) { .topbar-cta { display: inline-flex; } }
+
+    .menu-trigger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 42px; padding: 0 0.85rem; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-th); font-size: 0.86rem; cursor: pointer;
+    }
+    @media (min-width: 960px) { .menu-trigger { display: none; } }
+
+    /* Mobile Drawer Sheet */
+    .mobile-drawer {
+      display: none; max-width: 1220px; margin: 0.55rem auto 0;
+      background: rgba(12, 17, 36, 0.96); backdrop-filter: blur(20px);
+      border: 1px solid var(--border); border-radius: 20px; padding: 0.75rem;
+      box-shadow: var(--shadow-xl);
+      grid-template-columns: repeat(2, 1fr); gap: 0.45rem;
+    }
+    .mobile-drawer.is-open { display: grid; }
+    .mobile-drawer .nav-pill { min-height: 44px; justify-content: flex-start; padding: 0.5rem 0.8rem; }
+
+    /* Mobile Floating Bottom App Dock */
+    .mobile-dock {
+      position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; z-index: 280;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.2rem;
+      padding: 0.38rem;
+      border-radius: 20px;
+      background: rgba(12, 17, 36, 0.9); backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(139, 124, 255, 0.28);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    @media (min-width: 960px) { .mobile-dock { display: none; } }
+    .dock-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.16rem;
+      min-height: 48px; border-radius: 14px; text-decoration: none;
+      color: var(--text-muted); font-size: 0.68rem; font-weight: 500;
+      transition: background 200ms ease, color 200ms ease, transform 180ms var(--ease);
+    }
+    .dock-item.is-active {
+      color: var(--gold-bright);
+      background: linear-gradient(145deg, rgba(232, 182, 76, 0.22), rgba(139, 124, 255, 0.18));
+    }
+
+    /* Focus Accessibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold-bright); outline-offset: 2px;
+    }
+
+    /* Main Layout */
+    .container { max-width: 1220px; margin: 0 auto; padding: 1.4rem 1rem 3.8rem; }
+    .view { display: none; }
+    .view.is-active { display: block; animation: viewReveal 320ms var(--ease); }
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Spotlight Glass Cards */
+    .bento-card {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle 280px at var(--mx, 50%) var(--my, 0%), rgba(232, 182, 76, 0.11), transparent 72%),
+        linear-gradient(162deg, rgba(20, 29, 60, 0.78), rgba(12, 17, 36, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 240ms ease, transform 240ms var(--ease);
+    }
+    .bento-card:hover { border-color: rgba(139, 124, 255, 0.4); }
+
+    .subcard {
+      background: linear-gradient(155deg, rgba(23, 34, 72, 0.62), rgba(12, 17, 36, 0.92));
+      border: 1px solid rgba(139, 124, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 220ms ease, transform 220ms var(--ease);
+    }
+    .subcard:hover { border-color: rgba(232, 182, 76, 0.36); transform: translateY(-2px); }
+
+    /* Flagship Split Hero with Live Observatory Canvas */
+    .hero-stage {
+      position: relative; overflow: hidden;
+      border-radius: 28px;
+      padding: clamp(1.5rem, 4vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-gold);
+      background:
+        radial-gradient(circle at 80% 24%, rgba(232, 182, 76, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(139, 124, 255, 0.22), transparent 52%),
+        linear-gradient(148deg, #111936 0%, #0B1022 55%, #070B18 100%);
+      box-shadow: var(--shadow-xl), 0 0 44px rgba(139, 124, 255, 0.12);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.8rem; align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .hero-headline {
+      font-family: var(--font-en);
+      font-size: clamp(2.15rem, 5.2vw, 3.55rem);
+      font-weight: 800; line-height: 1.07; letter-spacing: -0.03em;
+      margin: 0.85rem 0 0.65rem;
+      background: linear-gradient(112deg, #FFFFFF 8%, #FFE39A 54%, #E8B64C 96%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-subtitle {
+      font-family: var(--font-en); font-size: clamp(1.02rem, 2.2vw, 1.24rem);
+      color: #B8ADFF; font-weight: 600; margin: 0 0 0.9rem;
+    }
+    .hero-motto {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1rem; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(232, 182, 76, 0.16), rgba(139, 124, 255, 0.08));
+      border-left: 3px solid var(--gold-bright);
+      font-family: var(--font-en); font-size: 0.86rem; font-weight: 600;
+      letter-spacing: 0.05em; color: var(--gold-bright); margin-bottom: 1.35rem;
+    }
+    .hero-observatory {
+      position: relative;
+      background: rgba(6, 9, 20, 0.86);
+      border: 1px solid rgba(139, 124, 255, 0.3);
+      border-radius: 22px; padding: 0.9rem;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.7), 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    #heroCanvas { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; }
+    .obs-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      margin-top: 0.6rem; font-size: 0.78rem; color: var(--text-muted);
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.5rem;
+    }
+    @media (min-width: 760px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-tile {
+      background: linear-gradient(160deg, rgba(18, 26, 54, 0.82), rgba(12, 17, 36, 0.94));
+      border: 1px solid var(--border); border-radius: 20px; padding: 1rem 1.15rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-icon {
+      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border-gold);
+    }
+    .kpi-icon--green { background: var(--green-soft); color: var(--green); border-color: rgba(61,220,132,0.35); }
+    .kpi-icon--purple { background: var(--purple-soft); color: #B8ADFF; border-color: rgba(139,124,255,0.4); }
+    .kpi-icon--pink { background: var(--pink-soft); color: var(--pink); border-color: rgba(255,92,138,0.4); }
+    .kpi-val { font-family: var(--font-en); font-size: 1.38rem; font-weight: 800; line-height: 1.1; color: var(--text); }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Badges & Typography */
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      padding: 0.28rem 0.82rem; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+    }
+    .badge--gold { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); }
+    .badge--green { background: var(--green-soft); border-color: rgba(61,220,132,0.4); color: var(--green); }
+    .badge--purple { background: var(--purple-soft); border-color: rgba(139,124,255,0.42); color: #BEB4FF; }
+    .badge--pink { background: var(--pink-soft); border-color: rgba(255,92,138,0.42); color: var(--pink); }
+
+    h1, h2, h3, h4 { margin-top: 0; line-height: 1.28; }
+    .page-head { margin-bottom: 1.5rem; }
+    .page-head h1 {
+      font-size: clamp(1.65rem, 4.2vw, 2.55rem); margin: 0.65rem 0 0.45rem; letter-spacing: -0.02em;
+      background: linear-gradient(118deg, #FFFFFF 22%, #FFE39A 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-head p { margin: 0; color: var(--text-muted); max-width: 72ch; }
+
+    .sec-title {
+      display: flex; align-items: center; gap: 0.62rem;
+      font-size: clamp(1.18rem, 2.7vw, 1.48rem); color: var(--gold-bright); margin: 0 0 1rem;
+    }
+    .sec-title svg { color: var(--purple); flex-shrink: 0; }
+
+    /* Tactile Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.48rem;
+      min-height: 44px; padding: 0.6rem 1.2rem; border-radius: 14px;
+      border: 1px solid rgba(139, 124, 255, 0.32);
+      background: linear-gradient(155deg, rgba(24, 35, 72, 0.92), rgba(14, 21, 46, 0.96));
+      color: var(--text); font-family: var(--font-th); font-size: 0.93rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+      transition: transform 200ms var(--ease), border-color 200ms ease, box-shadow 220ms ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 12px 26px rgba(232, 182, 76, 0.18); }
+    .btn:active { transform: scale(0.97); }
+    .btn--gold {
+      background: linear-gradient(135deg, #E8B64C 0%, #FFE39A 52%, #E8B64C 100%);
+      border-color: var(--gold-bright); color: #070B18; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(232, 182, 76, 0.3);
+    }
+    .btn--gold:hover { color: #070B18; box-shadow: 0 14px 32px rgba(232, 182, 76, 0.46); }
+    .btn--purple {
+      background: linear-gradient(135deg, rgba(139, 124, 255, 0.36), rgba(232, 182, 76, 0.16));
+      border-color: rgba(139, 124, 255, 0.58); color: #FFFFFF;
+    }
+    .btn--sm { min-height: 40px; padding: 0.4rem 0.88rem; font-size: 0.85rem; border-radius: 12px; }
+    .btn--done { border-color: var(--green); background: rgba(61, 220, 132, 0.18); color: var(--green); }
+
+    /* Responsive Grids */
+    .grid-2, .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+    @media (min-width: 740px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1020px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Math & Info Blocks */
+    .math-box {
+      background: linear-gradient(145deg, rgba(8, 12, 28, 0.96), rgba(17, 24, 52, 0.84));
+      border: 1px solid rgba(139, 124, 255, 0.28); border-left: 4px solid var(--purple);
+      border-radius: var(--radius-md); padding: 1rem 1.2rem; margin: 0.85rem 0 1rem; overflow-x: auto;
+    }
+    .math-box--gold { border-left-color: var(--gold-bright); border-color: var(--border-gold); }
+    .math-box--green { border-left-color: var(--green); border-color: rgba(61,220,132,0.38); }
+    .math-box--pink { border-left-color: var(--pink); border-color: rgba(255,92,138,0.38); }
+
+    .disclaimer {
+      background: linear-gradient(135deg, rgba(232, 182, 76, 0.11), rgba(139, 124, 255, 0.06));
+      border: 1px solid var(--border-gold); border-radius: var(--radius-md);
+      padding: 0.88rem 1.1rem; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem;
+    }
+    .disclaimer strong { color: var(--gold-bright); }
+
+    /* Form & Tabs */
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.78rem; margin-bottom: 0.95rem; }
+    .field label { display: block; font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .input, .select, .textarea {
+      width: 100%; min-height: 44px; padding: 0.56rem 0.9rem;
+      background: #060914; border: 1px solid rgba(139, 124, 255, 0.26);
+      border-radius: 12px; color: var(--text); font-family: var(--font-th); font-size: 0.95rem;
+    }
+    .textarea { min-height: 98px; resize: vertical; line-height: 1.6; }
+
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-bottom: 1.15rem; }
+    .tab-btn {
+      min-height: 42px; padding: 0.42rem 0.95rem; border-radius: var(--radius-pill);
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+      font-family: var(--font-th); font-size: 0.86rem; cursor: pointer;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 180ms var(--ease);
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--purple); transform: translateY(-1px); }
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, rgba(232, 182, 76, 0.24), rgba(139, 124, 255, 0.16));
+      border-color: var(--gold); color: var(--gold-bright); font-weight: 600;
+    }
+
+    /* Lessons + Progress Ring */
+    .lesson-layout { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 920px) { .lesson-layout { grid-template-columns: 290px 1fr; align-items: start; } }
+    .lesson-sidebar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1rem; box-shadow: var(--shadow-card);
+    }
+    .ring-header {
+      display: flex; align-items: center; gap: 0.85rem;
+      padding: 0.75rem; border-radius: 16px; margin-bottom: 0.8rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .lesson-nav-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      width: 100%; min-height: 44px; padding: 0.52rem 0.82rem; border-radius: 12px;
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      text-align: left; font-family: var(--font-th); font-size: 0.88rem; cursor: pointer;
+      margin-bottom: 0.22rem; transition: background 180ms ease, color 180ms ease;
+    }
+    .lesson-nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .lesson-nav-btn.is-active { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-bright); font-weight: 600; }
+    .step-card {
+      background: var(--surface-2); border: 1px solid rgba(139, 124, 255, 0.16);
+      border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: 0.85rem;
+    }
+    .step-kicker {
+      font-family: var(--font-en); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.28rem;
+    }
+    details.expandable {
+      background: rgba(7, 11, 24, 0.7); border: 1px solid rgba(61, 220, 132, 0.28);
+      border-radius: 12px; padding: 0.75rem 1rem; margin-top: 0.65rem;
+    }
+    details.expandable summary { cursor: pointer; font-weight: 600; color: var(--green); min-height: 36px; display: flex; align-items: center; }
+
+    /* Dual-Sync P-02 Visualizer */
+    .dual-canvas-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (min-width: 820px) { .dual-canvas-grid { grid-template-columns: 1fr 1fr; } }
+    .canvas-panel {
+      background: #050812; border: 1px solid rgba(139, 124, 255, 0.28);
+      border-radius: var(--radius-md); padding: 0.8rem;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
+    }
+    .canvas-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.55rem; font-size: 0.82rem; color: var(--text-muted);
+    }
+    canvas.math-canvas { display: block; width: 100%; border-radius: 12px; touch-action: none; }
+    #p2AffineCanvas { aspect-ratio: 1 / 1; cursor: crosshair; }
+    #p2CubicCanvas { aspect-ratio: 1 / 1; }
+    #polyCanvas { aspect-ratio: 16 / 9; cursor: crosshair; }
+
+    .metric-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+      padding: 0.36rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.91rem;
+    }
+    .metric-row:last-child { border-bottom: none; }
+
+    /* Discriminant Gauge */
+    .gauge-track {
+      position: relative; height: 12px; border-radius: 999px; overflow: hidden; margin: 0.7rem 0;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 50%, var(--green) 100%);
+    }
+    .gauge-thumb {
+      position: absolute; top: -3px; width: 18px; height: 18px; border-radius: 50%;
+      background: #FFFFFF; border: 3px solid #070B18; box-shadow: 0 0 12px rgba(255,255,255,0.8);
+      transform: translateX(-50%); transition: left 300ms var(--ease);
+    }
+
+    .lab-panel { display: none; }
+    .lab-panel.is-active { display: block; animation: viewReveal 240ms var(--ease); }
+    .note-item { background: #070B18; border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 0.65rem; }
+
+    /* Grand Metallic Creator Signature */
+    .signature-frame {
+      position: relative; border-radius: 26px; padding: 2px; margin-top: 2rem; overflow: hidden;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.66), 0 0 42px rgba(232, 182, 76, 0.16);
+    }
+    .signature-frame::before {
+      content: ""; position: absolute; inset: -70%;
+      background: conic-gradient(from 0deg, transparent, rgba(139,124,255,0.9), rgba(232,182,76,1), rgba(61,220,132,0.8), transparent 270deg, rgba(255,92,138,0.7), transparent);
+      animation: orbit 12s linear infinite; will-change: transform;
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .signature-inner {
+      position: relative; z-index: 1; border-radius: 24px;
+      padding: clamp(1.5rem, 4.2vw, 2.6rem);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(232, 182, 76, 0.18), transparent 46%),
+        radial-gradient(circle at 86% 85%, rgba(139, 124, 255, 0.18), transparent 48%),
+        linear-gradient(155deg, #101836, #090E20 58%, #0C1124);
+    }
+    .sig-row { display: flex; flex-direction: column; gap: 1.3rem; }
+    @media (min-width: 780px) { .sig-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .sig-emblem-wrap { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+    .sig-emblem {
+      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 32% 28%, rgba(232,182,76,0.28), rgba(12,17,36,0.96) 72%);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 26px rgba(232,182,76,0.24);
+      font-family: var(--font-en); font-size: 1.45rem; font-weight: 800; color: var(--gold-bright);
+    }
+    .sig-eyebrow { font-family: var(--font-en); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #B8ADFF; }
+    .sig-en {
+      font-family: var(--font-en); font-size: clamp(1.18rem, 3vw, 1.72rem); font-weight: 800; letter-spacing: 0.07em; margin: 0.15rem 0 0;
+      background: linear-gradient(95deg, var(--gold), var(--gold-bright), #FFFFFF, var(--gold));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sig-th { font-size: clamp(1.3rem, 3.5vw, 1.95rem); font-weight: 700; margin: 0.1rem 0 0.5rem; color: var(--text); }
+    .sig-tag {
+      display: inline-block; font-family: var(--font-en); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.13em; color: var(--gold-bright);
+      padding: 0.35rem 0.82rem; border-radius: 10px;
+      background: rgba(232, 182, 76, 0.12); border: 1px solid var(--border-gold);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(139, 124, 255, 0.22);
+      background: linear-gradient(180deg, rgba(10, 15, 34, 0.96), rgba(6, 9, 18, 0.99));
+      padding: 2.2rem 1rem 3rem; margin-top: 1.5rem;
+    }
+    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.2rem; }
+    @media (min-width: 780px) { .footer-inner { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .footer-brand { font-family: var(--font-en); font-weight: 800; letter-spacing: 0.1em; color: var(--gold-bright); font-size: 1rem; }
+    .footer-brand span { display: block; font-size: 0.76rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.16em; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.87rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+    .footer-links a:hover { color: var(--gold-bright); }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 5.2rem; transform: translate(-50%, 160%); opacity: 0;
+      z-index: 450; display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface-2); border: 1px solid var(--green); color: var(--text);
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-xl);
+      font-size: 0.9rem; pointer-events: none; transition: transform 260ms var(--ease), opacity 260ms ease;
+    }
+    @media (min-width: 960px) { .toast { bottom: 1.5rem; } }
+    .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
+    .toast.is-error { border-color: var(--pink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
-<body data-page="home">
-  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+<body>
+  <a href="#main-app" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
   <div class="progress-track" aria-hidden="true"><div id="readingProgress" class="progress-bar"></div></div>
 
+  <!-- Floating Glass Header -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">PJ</span>
-        <span class="brand-text">
+    <div class="topbar-shell">
+      <a href="#home" class="brand-link" data-route="home">
+        <span class="brand-crest" aria-hidden="true">PJ</span>
+        <span>
           <span class="brand-title">POR JIRAYU</span>
           <span class="brand-sub">MATHEMATICAL PRINCIPLES</span>
         </span>
       </a>
-      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="เปิดเมนูนำทาง">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <nav id="primaryNav" class="nav-links" aria-label="เมนูหลัก">
-        <a href="index.html" class="nav-item is-active" aria-current="page">หน้าแรก</a>
-        <a href="principles.html" class="nav-item">หลักการของป๋อ</a>
-        <a href="learn.html" class="nav-item">บทเรียน &amp; พจนานุกรม</a>
-        <a href="p-02.html" class="nav-item">ผลงานวิจัย &amp; P-02</a>
-        <a href="lab.html" class="nav-item">Proof Lab</a>
-        <a href="about.html" class="nav-item">ผู้สร้าง</a>
+
+      <nav class="desktop-nav" aria-label="เมนูหลัก">
+        <a href="#home" class="nav-pill is-active" data-route="home">หน้าแรก</a>
+        <a href="#principles" class="nav-pill" data-route="principles">หลักการ</a>
+        <a href="#learn" class="nav-pill" data-route="learn">บทเรียน (12)</a>
+        <a href="#research" class="nav-pill" data-route="research">คลังวิจัย</a>
+        <a href="#p-02" class="nav-pill" data-route="p-02">P-02</a>
+        <a href="#lab" class="nav-pill" data-route="lab">Proof Lab</a>
+        <a href="#dictionary" class="nav-pill" data-route="dictionary">พจนานุกรม</a>
+        <a href="#about" class="nav-pill" data-route="about">ผู้สร้าง</a>
       </nav>
+
+      <a href="#p-02" class="btn btn--gold btn--sm topbar-cta" data-route="p-02">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        เปิดแบบจำลอง P-02
+      </a>
+
+      <button type="button" id="menuTrigger" class="menu-trigger" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        เมนูทั้งหมด
+      </button>
     </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="เมนูทั้งหมดบนมือถือ">
+      <a href="#home" class="nav-pill is-active" data-route="home">หน้าแรก</a>
+      <a href="#principles" class="nav-pill" data-route="principles">หลักการ 6 ข้อ</a>
+      <a href="#learn" class="nav-pill" data-route="learn">บทเรียน (12)</a>
+      <a href="#research" class="nav-pill" data-route="research">คลังวิจัย</a>
+      <a href="#p-02" class="nav-pill" data-route="p-02">ผลงาน P-02</a>
+      <a href="#lab" class="nav-pill" data-route="lab">Proof Lab</a>
+      <a href="#dictionary" class="nav-pill" data-route="dictionary">พจนานุกรม</a>
+      <a href="#about" class="nav-pill" data-route="about">เกี่ยวกับผู้สร้าง</a>
+    </nav>
   </header>
 
-  <main id="main" class="container">
-    <section class="hero" aria-labelledby="hero-h1">
-      <svg class="hero-grid-bg" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <circle cx="120" cy="120" r="102" stroke-dasharray="5 6"/>
-        <polygon points="120,18 208,69 208,171 120,222 32,171 32,69"/>
-        <line x1="120" y1="18" x2="120" y2="222"/><line x1="32" y1="69" x2="208" y2="171"/><line x1="208" y1="69" x2="32" y2="171"/>
-      </svg>
+  <main id="main-app" class="container">
 
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <span class="badge badge--gold en">POR JIRAYU — MATHEMATICAL PRINCIPLES</span>
-        <span class="badge badge--purple">หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์</span>
-      </div>
-
-      <h1 id="hero-h1" class="hero-headline">Mathematics Is More Than Formulas.</h1>
-      <p class="hero-subtitle">Discover the principles. Understand the structure. Prove every conclusion.</p>
-      <p class="hero-desc">
-        แพลตฟอร์มการเรียนรู้คณิตศาสตร์ การอธิบายที่มาของสูตร การพิสูจน์อย่างเป็นระบบ ห้องทดลองวิเคราะห์สมการ
-        และคลังเผยแพร่ผลงานทางคณิตศาสตร์ โดยเน้นความเข้าใจเชิงโครงสร้างและเหตุผลที่ตรวจสอบได้จริง
-      </p>
-      <div class="hero-motto">Understand the Principle. Prove the Truth. Build New Ideas.</div>
-
-      <div class="btn-row">
-        <a href="learn.html" class="btn btn--gold">เข้าสู่บทเรียนคณิตศาสตร์</a>
-        <a href="p-02.html" class="btn btn--purple">ดูผลงานคณิตศาสตร์ (P-02)</a>
-        <a href="lab.html" class="btn">เปิด Proof Laboratory</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="section-heading">แนวคิดหลักในการเรียนรู้ของแพลตฟอร์ม</h2>
-      <div class="grid-3">
-        <div class="subcard">
-          <span class="badge badge--gold en">01 Understanding</span>
-          <h3 style="margin:0.6rem 0 0.35rem; font-size:1.04rem;">เข้าใจก่อนท่องจำ</h3>
-          <p style="margin:0; color:var(--text-muted); font-size:0.93rem;">ทุกสูตรต้องมีที่มา โครงสร้าง และเงื่อนไขการใช้งานชัดเจน ไม่ใช่แค่ตัวอักษรสำหรับแทนค่า</p>
-        </div>
-        <div class="subcard">
-          <span class="badge badge--green en">02 Verification</span>
-          <h3 style="margin:0.6rem 0 0.35rem; font-size:1.04rem;">ตรวจสอบและหาตัวอย่างโต้แย้ง</h3>
-          <p style="margin:0; color:var(--text-muted); font-size:0.93rem;">แยกข้อเท็จจริงที่พิสูจน์แล้ว ข้อสันนิษฐาน และข้อคาดการณ์ออกจากกันอย่างชัดเจน</p>
-        </div>
-        <div class="subcard">
-          <span class="badge badge--purple en">03 Independent Thinking</span>
-          <h3 style="margin:0.6rem 0 0.35rem; font-size:1.04rem;">ตั้งคำถามและลงมือทดลอง</h3>
-          <p style="margin:0; color:var(--text-muted); font-size:0.93rem;">ทดลองเปลี่ยนพารามิเตอร์ ดูพฤติกรรมกราฟและราก เพื่อสร้างสัญชาตญาณก่อนพิสูจน์</p>
-        </div>
-      </div>
-      <div style="margin-top:1rem;">
-        <a href="principles.html" class="btn btn--sm">อ่านหลักการทั้ง 6 ข้อของป๋อ &rarr;</a>
-      </div>
-    </section>
-
-    <div class="grid-2">
-      <article class="card" style="margin-bottom:0;">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-          <span class="badge badge--gold en">PROJECT ID: P-02</span>
-          <span class="badge badge--purple en">Status: Under Review</span>
-        </div>
-        <h2 style="font-size:1.25rem; margin-bottom:0.5rem;">ผลงานคณิตศาสตร์ล่าสุด: P-02</h2>
-        <p class="en" style="font-weight:600; color:var(--gold-bright); font-size:0.95rem; margin-bottom:0.6rem;">
-          Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane
-        </p>
-        <div class="math-box">$$p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0$$</div>
-        <p style="color:var(--text-muted); font-size:0.93rem;">
-          จำแนกจำนวนรากจริงด้วย Discriminant $\Delta = -4A^3 - 27B^2$ และพิสูจน์ว่าบริเวณสามรากจริง $R_3 \subset \mathbb{R}P^2$ เป็น Contractible
-        </p>
-        <a href="p-02.html" class="btn btn--gold btn--sm">ศึกษาบทพิสูจน์ P-02 และแบบจำลอง</a>
-      </article>
-
-      <article class="card" style="margin-bottom:0;">
-        <span class="badge badge--green en" style="margin-bottom:0.75rem;">12 STRUCTURED TRACKS</span>
-        <h2 style="font-size:1.25rem; margin-bottom:0.5rem;">บทเรียนคณิตศาสตร์แนะนำ</h2>
-        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:0.9rem;">
-          ทุกบทเรียนจัดโครงสร้างครบ 10 ขั้นตอน ตั้งแต่นิยาม ที่มาของสูตร การพิสูจน์ จนถึงแบบฝึกหัดพร้อมเฉลย
-        </p>
-        <div style="display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1rem;">
-          <a href="learn.html?topic=equations" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);">
-            <span><strong>Equations:</strong> การลดรูปสมการกำลังสาม (Depressed Cubic)</span><span class="en" style="color:var(--gold);">&rarr;</span>
-          </a>
-          <a href="learn.html?topic=calculus" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);">
-            <span><strong>Calculus:</strong> อนุพันธ์กับเกณฑ์ Discriminant</span><span class="en" style="color:var(--gold);">&rarr;</span>
-          </a>
-          <a href="learn.html?topic=topology" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);">
-            <span><strong>Topology:</strong> Star-shaped Region และ Contractibility</span><span class="en" style="color:var(--gold);">&rarr;</span>
-          </a>
-        </div>
-        <a href="learn.html" class="btn btn--purple btn--sm">ดูบทเรียนครบทั้ง 12 หมวดหมู่ &amp; พจนานุกรม</a>
-      </article>
-    </div>
-
-    <section class="signature-frame" aria-label="เครดิตผู้สร้างแพลตฟอร์ม">
-      <div class="signature-inner">
-        <div class="signature-grid">
+    <!-- ===================================================
+         1. HOME
+    ==================================================== -->
+    <section id="view-home" class="view is-active" aria-labelledby="home-h1">
+      <div class="hero-stage">
+        <div class="hero-grid">
           <div>
-            <div class="sig-eyebrow">Created &amp; Developed by</div>
-            <p class="sig-en">POR JIRAYU KUMSUWANWONG</p>
-            <p class="sig-th">ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
-            <div class="sig-tagline">THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <span class="badge badge--gold en">POR JIRAYU — MATHEMATICAL PRINCIPLES</span>
+              <span class="badge badge--purple">โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์</span>
+            </div>
+            <h1 id="home-h1" class="hero-headline">Mathematics Is More Than Formulas.</h1>
+            <p class="hero-subtitle">Discover the principles. Understand the structure. Prove every conclusion.</p>
+            <p style="color:var(--text-muted); margin:0 0 1.25rem; max-width:60ch;">
+              แพลตฟอร์มการเรียนรู้คณิตศาสตร์ ห้องทดลองวิเคราะห์สมการและพิสูจน์ทฤษฎี และคลังเผยแพร่ผลงานคณิตศาสตร์
+              ที่เปลี่ยนสมการนิ่ง ๆ ให้มองเห็นโครงสร้าง ทดลองพารามิเตอร์ และตรวจสอบเหตุผลได้ทุกขั้นตอน
+            </p>
+            <div class="hero-motto">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              Understand the Principle. Prove the Truth. Build New Ideas.
+            </div>
+            <div class="btn-row">
+              <a href="#learn" class="btn btn--gold" data-route="learn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                เข้าสู่บทเรียน (12 สาขา)
+              </a>
+              <a href="#p-02" class="btn btn--purple" data-route="p-02">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                ดูผลงาน P-02
+              </a>
+              <a href="#lab" class="btn" data-route="lab">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+                Proof Lab
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-observatory">
+            <canvas id="heroCanvas" width="420" height="420" role="img" aria-label="ภาพเคลื่อนไหวเรขาคณิตหกแฉกของบริเวณสามรากจริง P-02 และการหดตัวเข้าสู่จุดกำเนิด"></canvas>
+            <div class="obs-caption">
+              <span class="en" style="color:var(--green); font-weight:600;">LIVE: P-02 Region V ⊂ RP²</span>
+              <span id="heroReadout" class="num">s = 0.00 | Δ &gt; 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+          <div><div class="kpi-val">12</div><div class="kpi-label">หมวดบทเรียนครบ 10 ขั้น</div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon--green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg></div>
+          <div><div class="kpi-val">7</div><div class="kpi-label">เครื่องมือวิเคราะห์สด</div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon--purple" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><div class="kpi-val">6</div><div class="kpi-label">หลักการเรียนรู้ของป๋อ</div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon--pink" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></div>
+          <div><div class="kpi-val">P-02</div><div class="kpi-label">บทพิสูจน์ + จอจำลองคู่</div></div>
+        </div>
+      </div>
+
+      <!-- Featured Bento Row -->
+      <div class="grid-2">
+        <article class="bento-card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <span class="badge badge--gold en">FEATURED WORK &bull; P-02</span>
+            <span class="badge badge--purple en">Status: Under Review</span>
+          </div>
+          <h2 style="font-size:1.3rem; margin-bottom:0.45rem;">ผลงานคณิตศาสตร์ล่าสุด: P-02</h2>
+          <p class="en" style="color:var(--gold-bright); font-weight:600; font-size:0.93rem; margin:0 0 0.65rem;">
+            Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane
+          </p>
+          <div class="math-box">$$p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0$$</div>
+          <p style="color:var(--text-muted); font-size:0.92rem;">
+            จำแนกจำนวนรากจริงด้วย $\Delta = -4A^3 - 27B^2$ ระบุ 6 จุดรากสามซ้ำ และพิสูจน์ Contractibility ใน $\mathbb{R}P^2$ พร้อมจอจำลอง Affine Chart ซิงก์คู่กับกราฟพหุนามกำลังสาม
+          </p>
+          <div class="btn-row">
+            <a href="#p-02" class="btn btn--gold btn--sm" data-route="p-02">เปิดบทพิสูจน์ P-02 และจอจำลองคู่</a>
+            <a href="#research" class="btn btn--sm" data-route="research">ดูคลังผลงาน</a>
+          </div>
+        </article>
+
+        <article class="bento-card" style="margin-bottom:0;">
+          <span class="badge badge--green en" style="margin-bottom:0.75rem;">RECOMMENDED PATH</span>
+          <h2 style="font-size:1.3rem; margin-bottom:0.45rem;">เส้นทางบทเรียนที่เชื่อมตรงสู่ P-02</h2>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:0.85rem;">
+            เลือกเริ่มจาก 3 บทหลักเพื่อเข้าใจพื้นฐานพีชคณิต แคลคูลัส และทอพอโลยีที่ใช้ในบทพิสูจน์ P-02:
+          </p>
+          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem;">
+            <button type="button" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);" data-jump-lesson="equations">
+              <span><strong>Equations:</strong> การลดรูปสมการกำลังสาม (Depressed Cubic)</span><span class="en" style="color:var(--gold);">&rarr;</span>
+            </button>
+            <button type="button" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);" data-jump-lesson="calculus">
+              <span><strong>Calculus:</strong> อนุพันธ์กับที่มาของ Discriminant $\Delta$</span><span class="en" style="color:var(--gold);">&rarr;</span>
+            </button>
+            <button type="button" class="lesson-nav-btn" style="background:var(--surface-2); border-color:var(--border);" data-jump-lesson="topology">
+              <span><strong>Topology:</strong> Star-shaped Region และ Contractibility</span><span class="en" style="color:var(--gold);">&rarr;</span>
+            </button>
           </div>
           <div class="btn-row">
-            <a href="about.html" class="btn btn--gold">เกี่ยวกับผู้สร้าง</a>
-            <a href="p-02.html" class="btn btn--purple">ผลงาน P-02</a>
+            <a href="#learn" class="btn btn--purple btn--sm" data-route="learn">เปิดครบทั้ง 12 บทเรียน</a>
+            <a href="#principles" class="btn btn--sm" data-route="principles">อ่านหลักการ 6 ข้อ</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         2. PRINCIPLES
+    ==================================================== -->
+    <section id="view-principles" class="view" aria-labelledby="prin-h1">
+      <div class="page-head">
+        <span class="badge badge--gold en">CREATOR'S LEARNING FRAMEWORK</span>
+        <h1 id="prin-h1">หลักการของป๋อ (Mathematical Principles)</h1>
+        <p>แนวทางการคิด การเรียนรู้ และการตรวจสอบความถูกต้องทางคณิตศาสตร์ทั้ง 6 ประการ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
+      </div>
+      <div class="disclaimer">
+        <strong>ขอบเขตและคำชี้แจง:</strong> หลักการทั้ง 6 ข้อนี้คือ <strong>แนวทางการเรียนรู้และการตรวจสอบเหตุผลของผู้สร้าง (Learning &amp; Reasoning Principles)</strong> ไม่ใช่ทฤษฎีบทคณิตศาสตร์ที่ได้รับการพิสูจน์ใหม่
+      </div>
+      <div id="principlesGrid" class="grid-2"></div>
+    </section>
+
+    <!-- ===================================================
+         3. LEARN MATHEMATICS (12 DOMAINS + PROGRESS RING)
+    ==================================================== -->
+    <section id="view-learn" class="view" aria-labelledby="learn-h1">
+      <div class="page-head">
+        <span class="badge badge--green en">12 STRUCTURED DOMAINS &bull; 10 STEPS PER LESSON</span>
+        <h1 id="learn-h1">บทเรียนคณิตศาสตร์ (Learn Mathematics)</h1>
+        <p>ทุกบทเรียนประกอบด้วย 10 ขั้นตอนครบถ้วน พร้อมระบบติ๊กบันทึกความคืบหน้าการเรียนในเครื่องของคุณ</p>
+      </div>
+
+      <div class="lesson-layout">
+        <aside class="lesson-sidebar" aria-label="หมวดหมู่บทเรียน">
+          <div class="ring-header">
+            <svg width="54" height="54" viewBox="0 0 60 60" aria-hidden="true">
+              <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(139,124,255,0.22)" stroke-width="5"/>
+              <circle id="lessonRingArc" cx="30" cy="30" r="24" fill="none" stroke="#3DDC84" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 30 30)"/>
+            </svg>
+            <div>
+              <div class="en" style="font-size:0.74rem; color:var(--gold); font-weight:700; letter-spacing:0.06em;">MASTERY PROGRESS</div>
+              <div id="lessonProgressText" class="num" style="font-weight:700; font-size:1.05rem;">0 / 12 บทเรียน</div>
+            </div>
+          </div>
+          <div id="lessonNavList"></div>
+        </aside>
+
+        <article id="lessonContent" class="bento-card" style="margin-bottom:0;" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         4. MATHEMATICAL RESEARCH ARCHIVE
+    ==================================================== -->
+    <section id="view-research" class="view" aria-labelledby="res-h1">
+      <div class="page-head">
+        <span class="badge badge--purple en">MATHEMATICAL WORKS ARCHIVE</span>
+        <h1 id="res-h1">คลังผลงานคณิตศาสตร์ (Mathematical Research)</h1>
+        <p>ค้นหาและกรองผลงานตามสถานะการตรวจสอบจริง แยก Established Results, Works Under Review และ Draft อย่างโปร่งใส</p>
+      </div>
+
+      <div class="bento-card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="researchSearch">ค้นหาผลงาน (รหัส, ชื่อเรื่อง, คำสำคัญ)</label>
+            <input type="search" id="researchSearch" class="input" placeholder="เช่น P-02, Discriminant, RP2, Contractibility..." />
+          </div>
+          <div class="field">
+            <label for="researchStatusFilter">กรองตามสถานะ</label>
+            <select id="researchStatusFilter" class="select">
+              <option value="all">ทุกสถานะ</option>
+              <option value="Draft">Draft</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Proof Verified">Proof Verified</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+        </div>
+        <div class="disclaimer" style="margin-bottom:1rem;">
+          <strong>ความโปร่งใสด้านสถานะ:</strong> แพลตฟอร์มแสดงสถานะตามความคืบหน้าจริงเท่านั้น ผลงานที่ยังไม่ได้ผ่านการตีพิมพ์ภายนอกจะไม่แสดงสถานะ <code>Published</code>
+        </div>
+        <div id="researchList"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. P-02 FULL MONOGRAPH + DUAL-SYNC VISUALIZER
+    ==================================================== -->
+    <section id="view-p-02" class="view" aria-labelledby="p2-h1">
+      <div class="page-head">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <span class="badge badge--gold en">PROJECT ID: P-02</span>
+          <span class="badge badge--purple en">Status: Under Review</span>
+          <span class="badge badge--green">ผู้สร้าง: ป๋อ จิรายุ คุ้มสุวรรณวงค์</span>
+        </div>
+        <h1 id="p2-h1" class="en" style="font-size:clamp(1.38rem,3.4vw,2.1rem);">
+          Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane
+        </h1>
+        <p>บทพิสูจน์ P-02 ฉบับสมบูรณ์ คงสมการและขั้นตอนเดิมครบถ้วน พร้อมจอจำลองคู่แบบเรียลไทม์ (Affine Chart $\leftrightarrow$ เส้นโค้งกำลังสาม)</p>
+      </div>
+
+      <!-- Problem Statement -->
+      <article id="p2-problem-block" class="bento-card">
+        <h2 class="sec-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          1. สมการหลักและนิยามตัวแปร
+        </h2>
+        <div class="math-box math-box--gold">
+          $$p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0$$
+          <p style="margin:0.35rem 0 0; color:var(--text-muted); font-size:0.91rem;">โดยที่ $a, m, c, p \in \mathbb{R}$ และ $(a, m, c) \neq (0, 0, 0)$</p>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.45rem;">สัมประสิทธิ์และ Discriminant</h3>
+            <ul style="margin:0; padding-left:1.25rem;">
+              <li>$A = a^2 + m^2 - c^2$, &nbsp; $B = a(a^2 - 3m^2)$</li>
+              <li>Depressed Cubic: $p^3 + Ap + B = 0$</li>
+              <li>$\Delta = -4A^3 - 27B^2 = -4(a^2 + m^2 - c^2)^3 - 27a^2(a^2 - 3m^2)^2$</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.45rem;">เป้าหมายของบทพิสูจน์</h3>
+            <ol style="margin:0; padding-left:1.25rem;">
+              <li>จำแนกจำนวนรากจริงแตกต่างกันด้วยเครื่องหมายของ $\Delta$</li>
+              <li>ตรวจสอบขอบเขต $\Delta = 0$ และจุดรากสามซ้ำ ($A = B = 0$)</li>
+              <li>พิสูจน์ว่าบริเวณสามราก $R_3 \subset \mathbb{R}P^2$ เป็น Contractible</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- DUAL-SYNC INTERACTIVE VISUALIZER -->
+      <section class="bento-card" aria-labelledby="p2-viz-title">
+        <h2 id="p2-viz-title" class="sec-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          2. จอจำลองคู่แบบเรียลไทม์: Affine Chart ($c=1$) ซิงก์กับเส้นโค้ง $y = p^3 + Ap + B$
+        </h2>
+        <p style="color:var(--text-muted); margin-top:0;">
+          ลากจุด $(x, y)$ บนกราฟซ้ายเพื่อดูเส้นโค้งกำลังสามฝั่งขวาเปลี่ยนจำนวนจุดตัดแกน $X$ แบบสด ๆ แล้วกด <strong>จำลองการหดตัว</strong> เพื่อดู Homotopy $H((x,y),s)$
+        </p>
+
+        <div class="dual-canvas-grid">
+          <div class="canvas-panel">
+            <div class="canvas-head">
+              <strong style="color:var(--gold-bright);">ระนาบ Affine $(x, y) = (a/c, m/c)$</strong>
+              <span class="badge badge--green" id="p2StatusBadge">3 รากจริง (Δ > 0)</span>
+            </div>
+            <canvas id="p2AffineCanvas" class="math-canvas" width="460" height="460" role="img" aria-label="ระนาบ Affine แสดงบริเวณ V รูปดาวหกแฉกและเส้นหดตัว"></canvas>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="canvas-head">
+              <strong style="color:var(--purple);">กราฟพหุนาม $y = p^3 + Ap + B$</strong>
+              <span id="p2RootsBadge" class="num" style="color:var(--green); font-weight:600;">p = -0.97, 0.01, 0.96</span>
+            </div>
+            <canvas id="p2CubicCanvas" class="math-canvas" width="460" height="460" role="img" aria-label="กราฟเส้นโค้งกำลังสามแสดงจุดตัดแกน X แบบเรียลไทม์"></canvas>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="metric-row"><span style="color:var(--text-muted);">พิกัดหดตัว $H((x,y), s)$</span><span id="p2ValXY" class="num">(0.28, 0.22)</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">ค่าฟังก์ชัน $f(x, y)$ (เกณฑ์ &lt; 1)</span><span id="p2ValF" class="num">0.294</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">Discriminant $\Delta$</span><span id="p2ValDelta" class="num">+3.347</span></div>
+          </div>
+          <div class="subcard">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.45rem; font-size:0.9rem;">
+              <label for="p2HomotopySlider">พารามิเตอร์ Homotopy $s \in [0, 1]$</label>
+              <span id="p2ValS" class="num" style="color:var(--gold-bright); font-weight:700;">0.00</span>
+            </div>
+            <input type="range" id="p2HomotopySlider" min="0" max="1" step="0.01" value="0" style="width:100%; accent-color:var(--gold);" />
+            <div class="btn-row" style="margin-top:0.75rem;">
+              <button type="button" id="p2AnimateBtn" class="btn btn--gold btn--sm">จำลองการหดตัว</button>
+              <button type="button" id="p2CuspBtn" class="btn btn--purple btn--sm">กระโดดไปจุดรากสามซ้ำ</button>
+              <button type="button" id="p2ResetBtn" class="btn btn--sm">รีเซ็ต</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Proof -->
+      <article id="p2-solution-block" class="bento-card">
+        <h2 class="sec-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          3. บทพิสูจน์อย่างละเอียด (Proof &amp; Classification)
+        </h2>
+
+        <h3 style="color:var(--gold);">3.1 การจำแนกจำนวนรากจริง</h3>
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="subcard"><span class="badge badge--green en">Δ &gt; 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>3 ค่า</strong></p></div>
+          <div class="subcard"><span class="badge badge--pink en">Δ &lt; 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>1 ค่า</strong> (และรากเชิงซ้อนสังยุค 2 ค่า)</p></div>
+          <div class="subcard"><span class="badge badge--gold en">Δ = 0, (A,B) ≠ (0,0)</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>2 ค่า</strong></p></div>
+          <div class="subcard"><span class="badge badge--purple en">A = B = 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>1 ค่า</strong> (รากสามซ้ำ $p = 0$)</p></div>
+        </div>
+
+        <h3 style="color:var(--gold);">3.2 เงื่อนไขบริเวณสามรากจริง</h3>
+        <div class="math-box">$$c^2 > a^2 + m^2 + 3\left(\frac{|a(a^2 - 3m^2)|}{2}\right)^{2/3}$$</div>
+
+        <h3 style="color:var(--gold);">3.3 จุดรากสามซ้ำ 6 จุด และเงื่อนไข $c \neq 0$ ใน $\mathbb{R}P^2$</h3>
+        <div class="math-box math-box--gold">
+          $$[0:1:1], \quad [0:1:-1], \quad [\sqrt{3}:1:2], \quad [\sqrt{3}:1:-2], \quad [-\sqrt{3}:1:2], \quad [-\sqrt{3}:1:-2]$$
+        </div>
+        <p>ถ้า $c = 0$ และ $(a,m,c) \neq (0,0,0)$ จะได้ $A = a^2 + m^2 > 0$ ทำให้ $\Delta = -4A^3 - 27B^2 < 0$ ดังนั้นทุกจุดที่ $\Delta \ge 0$ ต้องมี $c \neq 0$ จึงใช้ Affine Chart $c \neq 0$ ได้อย่างสมบูรณ์</p>
+
+        <h3 style="color:var(--gold);">3.4 Affine Chart และการพิสูจน์ Contractibility</h3>
+        <p>กำหนด $x = a/c$ และ $y = m/c$ จะได้เซตภาพใน $\mathbb{R}^2$:</p>
+        <div class="math-box">$$V = \left\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 + 3\left(\frac{|x(x^2 - 3y^2)|}{2}\right)^{2/3} < 1\right\}$$</div>
+        <p>สำหรับทุก $t \in [0, 1]$ ฟังก์ชันด้านซ้ายมีสมบัติเอกพันธุ์ดีกรี 2: $f(tx, ty) = t^2 f(x, y)$ ดังนั้นเมื่อ $(x, y) \in V$ จะได้ $(tx, ty) \in V$ ทุก $t \in [0, 1]$ แสดงว่า $V$ เป็น Star-shaped set รอบ $(0, 0)$ กำหนด Homotopy:</p>
+        <div class="math-box math-box--green">
+          $$H((x, y), s) = ((1 - s)x, (1 - s)y), \qquad s \in [0, 1]$$
+          <p style="margin:0.4rem 0 0;">เป็นการหด $V$ เข้าสู่จุดกำเนิดอย่างต่อเนื่อง จึงสรุปได้ว่า $R_3 = \{[a:m:c] \in \mathbb{R}P^2 : \Delta(a,m,c) > 0\}$ เป็น <strong>Contractible</strong></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="copyP2ProblemBtn" class="btn btn--purple">คัดลอกโจทย์ P-02</button>
+          <button type="button" id="copyP2FullBtn" class="btn">คัดลอกบทพิสูจน์ทั้งหมด</button>
+          <button type="button" id="copyP2CitationBtn" class="btn btn--gold">คัดลอกคำอ้างอิง</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================
+         6. PROOF LABORATORY (7 INTERACTIVE TOOLS)
+    ==================================================== -->
+    <section id="view-lab" class="view" aria-labelledby="lab-h1">
+      <div class="page-head">
+        <span class="badge badge--gold en">PROOF LABORATORY &bull; 7 REAL-TIME TOOLS</span>
+        <h1 id="lab-h1">ห้องทดลองการพิสูจน์และวิเคราะห์สมการ</h1>
+        <p>วิเคราะห์โครงสร้างสมการ พล็อตกราฟพหุนามพร้อมเส้นกากบาทอ่านพิกัด คำนวณ Discriminant พร้อมเกจวัด ตรวจสอบบทพิสูจน์ และบันทึกโน้ตคณิตศาสตร์</p>
+      </div>
+
+      <div class="disclaimer">
+        <strong>ข้อจำกัดของเครื่องมือ:</strong> เครื่องมือคำนวณใช้ IEEE 754 Double Precision สำหรับพหุนามดีกรี 1–3 สัมประสิทธิ์จำนวนจริง ส่วน Proof Assistant เป็นเครื่องมือจัดโครงสร้างการให้เหตุผลและสุ่มหาตัวอย่างโต้แย้งเชิงตัวเลข ไม่ใช่ระบบพิสูจน์ทฤษฎีบทอัตโนมัติ (Formal Theorem Prover)
+      </div>
+
+      <div class="chip-bar" role="tablist" aria-label="เครื่องมือใน Proof Laboratory">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-lab-tab="explorer">1. Equation Explorer &amp; Solver</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="visualizer">2. Polynomial Visualizer</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="discriminant">3. Discriminant Calculator</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="proof-checker">4. Proof Assistant &amp; Counterexample</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="notebook">5. Math Notebook &amp; Proof Notes</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div id="lab-explorer" class="lab-panel is-active bento-card">
+        <h2 class="sec-title">Equation Explorer, Root Classifier &amp; Step-by-Step Solver</h2>
+        <div class="field-grid">
+          <div class="field"><label for="eqC3">c₃ (x³)</label><input type="number" step="any" id="eqC3" class="input num" value="1" /></div>
+          <div class="field"><label for="eqC2">c₂ (x²)</label><input type="number" step="any" id="eqC2" class="input num" value="0" /></div>
+          <div class="field"><label for="eqC1">c₁ (x)</label><input type="number" step="any" id="eqC1" class="input num" value="-3" /></div>
+          <div class="field"><label for="eqC0">c₀ (ค่าคงที่)</label><input type="number" step="any" id="eqC0" class="input num" value="1" /></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:1.1rem;">
+          <button type="button" id="runSolverBtn" class="btn btn--gold">วิเคราะห์และแสดงวิธีทำทีละขั้น</button>
+          <button type="button" class="btn btn--sm" data-preset="1,0,-3,1">x³ - 3x + 1 = 0</button>
+          <button type="button" class="btn btn--sm" data-preset="1,-3,0,4">x³ - 3x² + 4 = 0</button>
+          <button type="button" class="btn btn--sm" data-preset="0,1,-5,6">x² - 5x + 6 = 0</button>
+        </div>
+        <div id="solverOutput" class="grid-2"></div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="lab-visualizer" class="lab-panel bento-card">
+        <h2 class="sec-title">Polynomial Visualizer (พร้อม Crosshair อ่านพิกัด)</h2>
+        <div class="field-grid">
+          <div class="field"><label for="vizC3">c₃</label><input type="number" step="any" id="vizC3" class="input num" value="1" /></div>
+          <div class="field"><label for="vizC2">c₂</label><input type="number" step="any" id="vizC2" class="input num" value="0" /></div>
+          <div class="field"><label for="vizC1">c₁</label><input type="number" step="any" id="vizC1" class="input num" value="-3" /></div>
+          <div class="field"><label for="vizC0">c₀</label><input type="number" step="any" id="vizC0" class="input num" value="1" /></div>
+          <div class="field"><label for="vizRange">ขอบเขตแกน X (±R)</label><input type="range" id="vizRange" min="2" max="15" step="0.5" value="5" style="width:100%; accent-color:var(--gold); margin-top:0.65rem;" /></div>
+        </div>
+        <div class="canvas-panel">
+          <div class="canvas-head">
+            <span id="vizHoverReadout" class="num" style="color:var(--gold-bright);">เลื่อนเมาส์หรือแตะบนกราฟเพื่ออ่านค่า (x, f(x))</span>
+            <span class="en" style="font-size:0.78rem;">Green: Roots | Gold: f'(x)=0</span>
+          </div>
+          <canvas id="polyCanvas" class="math-canvas" width="760" height="428" role="img" aria-label="กราฟพหุนามพร้อมรากจริงและจุดวิกฤต"></canvas>
+        </div>
+        <div id="vizSummary" style="margin-top:0.8rem; color:var(--text-muted); font-size:0.92rem;"></div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="lab-discriminant" class="lab-panel bento-card">
+        <h2 class="sec-title">Discriminant Calculator &amp; Regime Gauge</h2>
+        <div class="field" style="max-width:390px; margin-bottom:1rem;">
+          <label for="discMode">เลือกประเภทสมการ</label>
+          <select id="discMode" class="select">
+            <option value="p02">สมการ P-02: p³ + (a²+m²-c²)p + a(a²-3m²) = 0</option>
+            <option value="cubic">สมการกำลังสามทั่วไป: ax³ + bx² + cx + d = 0</option>
+            <option value="quadratic">สมการกำลังสอง: ax² + bx + c = 0</option>
+          </select>
+        </div>
+        <div id="discInputs" class="field-grid"></div>
+        <button type="button" id="calcDiscBtn" class="btn btn--gold">คำนวณ Discriminant</button>
+        <div id="discResult" style="margin-top:1rem;"></div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div id="lab-proof-checker" class="lab-panel bento-card">
+        <h2 class="sec-title">Proof Assistant &amp; Counterexample Probe</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3 style="color:var(--gold); margin-bottom:0.55rem;">1. เช็กลิสต์ความสมบูรณ์ของบทพิสูจน์</h3>
+            <div id="proofChecklist" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            <div id="proofScoreBox" class="math-box math-box--gold" style="margin-top:0.9rem; margin-bottom:0;"></div>
+          </div>
+          <div class="subcard">
+            <h3 style="color:var(--gold); margin-bottom:0.55rem;">2. ทดสอบหาตัวอย่างโต้แย้งเชิงตัวเลข</h3>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="claimSelect">เลือกสมมติฐานทดสอบ</label>
+              <select id="claimSelect" class="select">
+                <option value="prime_euler">n² + n + 41 เป็นจำนวนเฉพาะสำหรับทุก n ≥ 0</option>
+                <option value="cubic_c_zero">ใน P-02 ถ้า c = 0 และ (a,m) ≠ (0,0) จะได้ Δ &lt; 0 เสมอ</option>
+                <option value="am_gm">สำหรับทุก x &gt; 0, x + 1/x ≥ 2</option>
+                <option value="square_gt">สำหรับทุกจำนวนจริง x, x² &gt; x</option>
+              </select>
+            </div>
+            <button type="button" id="runCounterexampleBtn" class="btn btn--purple btn--sm">รันการทดสอบหาตัวอย่างโต้แย้ง</button>
+            <div id="counterexampleResult" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5 -->
+      <div id="lab-notebook" class="lab-panel bento-card">
+        <h2 class="sec-title">Mathematical Notebook &amp; Proof Notes</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3 style="color:var(--gold); margin-bottom:0.6rem;">เพิ่มบันทึกใหม่</h3>
+            <div class="field" style="margin-bottom:0.65rem;">
+              <label for="noteTitle">หัวข้อบันทึก</label>
+              <input type="text" id="noteTitle" class="input" placeholder="เช่น ข้อสังเกตขอบเขต Δ = 0 ของ P-02" />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="noteType">ประเภท</label>
+                <select id="noteType" class="select">
+                  <option value="Math Notebook">Math Notebook</option>
+                  <option value="Proof Notes">Proof Notes</option>
+                  <option value="Counterexample">Counterexample</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="noteStatus">สถานะเหตุผล</label>
+                <select id="noteStatus" class="select">
+                  <option value="Hypothesis">Hypothesis</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Verified">Verified</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="noteBody">สมการ / ขั้นตอนการพิสูจน์ / ข้อสังเกต</label>
+              <textarea id="noteBody" class="textarea" placeholder="พิมพ์แนวคิดหรือขั้นตอนการพิสูจน์..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="saveNoteBtn" class="btn btn--gold btn--sm">บันทึกโน้ต</button>
+              <button type="button" id="exportNotesBtn" class="btn btn--sm">ส่งออก (.md)</button>
+            </div>
+          </div>
+          <div class="subcard">
+            <h3 style="color:var(--gold); margin-bottom:0.6rem;">รายการบันทึก (<span id="noteCount" class="num">0</span>)</h3>
+            <div id="notesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         7. MATHEMATICAL DICTIONARY
+    ==================================================== -->
+    <section id="view-dictionary" class="view" aria-labelledby="dict-h1">
+      <div class="page-head">
+        <span class="badge badge--purple en">BILINGUAL TERMINOLOGY (TH / EN)</span>
+        <h1 id="dict-h1">พจนานุกรมคณิตศาสตร์ (Mathematical Dictionary)</h1>
+        <p>รวบรวมคำศัพท์สำคัญทางพีชคณิต ทอพอโลยี และเรขาคณิตโปรเจกทีฟ พร้อมตัวอย่างสมการ</p>
+      </div>
+      <div class="bento-card">
+        <div class="field" style="max-width:460px; margin-bottom:1.1rem;">
+          <label for="dictSearch">ค้นหาคำศัพท์ (ไทย หรือ อังกฤษ)</label>
+          <input type="search" id="dictSearch" class="input" placeholder="เช่น Discriminant, Homotopy, รากจริง, Contractible..." />
+        </div>
+        <div id="dictionaryGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         8. ABOUT THE CREATOR
+    ==================================================== -->
+    <section id="view-about" class="view" aria-labelledby="about-h1">
+      <div class="page-head">
+        <span class="badge badge--gold en">ABOUT THE CREATOR</span>
+        <h1 id="about-h1">เกี่ยวกับผู้สร้างแพลตฟอร์ม</h1>
+        <p>ข้อมูลผู้สร้างและมาตรฐานความโปร่งใสของ POR JIRAYU — MATHEMATICAL PRINCIPLES</p>
+      </div>
+      <article class="bento-card">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <span class="badge badge--gold en">CREATED &amp; DEVELOPED BY</span>
+          <span class="badge badge--purple en">POR JIRAYU KUMSUWANWONG</span>
+        </div>
+        <h2 style="font-size:clamp(1.65rem,4vw,2.4rem); color:var(--gold-bright); margin-bottom:0.4rem;">ป๋อ จิรายุ คุ้มสุวรรณวงค์</h2>
+        <blockquote class="math-box math-box--gold en" style="margin:1rem 0 1.25rem; font-size:1.06rem; color:var(--text);">
+          "This platform is a space for mathematical learning, independent thinking, logical exploration, and the development of mathematical ideas."
+        </blockquote>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3 style="color:var(--gold); font-size:1.04rem; margin-bottom:0.45rem;">แนวคิดของแพลตฟอร์ม</h3>
+            <ul style="margin:0; padding-left:1.25rem; color:var(--text-muted);">
+              <li>เน้นการเข้าใจหลักการและที่มาของสูตรมากกว่าการท่องจำ</li>
+              <li>เปิดพื้นที่ทดลองสมการ ตรวจสอบเงื่อนไข และหาตัวอย่างโต้แย้ง</li>
+              <li>เผยแพร่และจัดเก็บผลงานวิเคราะห์คณิตศาสตร์อย่างเป็นระบบ เช่น P-02</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3 style="color:var(--gold); font-size:1.04rem; margin-bottom:0.45rem;">หลักความซื่อสัตย์ทางวิชาการ</h3>
+            <ul style="margin:0; padding-left:1.25rem; color:var(--text-muted);">
+              <li>แยกข้อเท็จจริงที่พิสูจน์แล้ว ข้อสันนิษฐาน และแนวคิดส่วนตัวออกจากกัน</li>
+              <li>ระบุสถานะการตรวจสอบและข้อจำกัดของเครื่องมือตามความเป็นจริง</li>
+              <li>ไม่มีการแอบอ้างการรับรองจากสถาบันหรือองค์กรภายนอก</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- GRAND CREATOR SIGNATURE (VISIBLE ON ALL VIEWS) -->
+    <section class="signature-frame" aria-label="เครดิตผู้สร้าง ป๋อ จิรายุ คุ้มสุวรรณวงค์">
+      <div class="signature-inner">
+        <div class="sig-row">
+          <div class="sig-emblem-wrap">
+            <div class="sig-emblem" aria-hidden="true">PJ</div>
+            <div>
+              <div class="sig-eyebrow">Created &amp; Developed by</div>
+              <p class="sig-en">POR JIRAYU KUMSUWANWONG</p>
+              <p class="sig-th">ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
+              <div class="sig-tag">THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a href="#about" class="btn btn--gold" data-route="about">เกี่ยวกับผู้สร้าง</a>
+            <a href="#p-02" class="btn btn--purple" data-route="p-02">ผลงาน P-02</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Global Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
         <div class="footer-brand">POR JIRAYU<span>MATHEMATICAL PRINCIPLES</span></div>
-        <div class="footer-credit">
-          Created &amp; Developed by <strong>ป๋อ จิรายุ คุ้มสุวรรณวงค์</strong><br />
+        <div style="margin-top:0.65rem; font-size:0.92rem; color:var(--text-muted);">
+          Created &amp; Developed by <strong style="color:var(--text);">ป๋อ จิรายุ คุ้มสุวรรณวงค์</strong><br />
           <span class="en" style="font-size:0.82rem;">&copy; 2026 POR JIRAYU. All Rights Reserved.</span>
         </div>
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="principles.html">Principles</a>
-        <a href="learn.html">Learn</a>
-        <a href="p-02.html">P-02</a>
-        <a href="lab.html">Proof Lab</a>
-        <a href="about.html">About</a>
+        <a href="#home" data-route="home">Home</a>
+        <a href="#principles" data-route="principles">Principles</a>
+        <a href="#learn" data-route="learn">Learn</a>
+        <a href="#research" data-route="research">Research</a>
+        <a href="#p-02" data-route="p-02">P-02</a>
+        <a href="#lab" data-route="lab">Proof Lab</a>
+        <a href="#dictionary" data-route="dictionary">Dictionary</a>
+        <a href="#about" data-route="about">About</a>
         <a href="llms.txt">llms.txt</a>
         <a href="sitemap.xml">sitemap.xml</a>
       </div>
     </div>
   </footer>
 
+  <!-- Mobile Bottom App Dock -->
+  <nav class="mobile-dock" aria-label="แถบนำทางด่วนบนมือถือ">
+    <a href="#home" class="dock-item is-active" data-route="home">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="#learn" class="dock-item" data-route="learn">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>บทเรียน</span>
+    </a>
+    <a href="#p-02" class="dock-item" data-route="p-02">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+      <span>P-02</span>
+    </a>
+    <a href="#lab" class="dock-item" data-route="lab">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+      <span>Lab</span>
+    </a>
+    <a href="#about" class="dock-item" data-route="about">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span>ผู้สร้าง</span>
+    </a>
+  </nav>
+
   <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
-  <script src="assets/app.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================
+         1. ROUTES, DATA & SPOTLIGHT INTERACTION
+      ===================================================== */
+      const ROUTES = {
+        home: "POR JIRAYU — MATHEMATICAL PRINCIPLES | หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+        principles: "หลักการของป๋อ (6 Principles) | POR JIRAYU",
+        learn: "บทเรียนคณิตศาสตร์ 12 สาขา | POR JIRAYU",
+        research: "คลังผลงานคณิตศาสตร์ | POR JIRAYU",
+        "p-02": "P-02 — Real Root Classification and Contractibility in RP² | ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+        lab: "Proof Laboratory (7 Interactive Tools) | POR JIRAYU",
+        dictionary: "พจนานุกรมคณิตศาสตร์ | POR JIRAYU",
+        about: "เกี่ยวกับผู้สร้าง — ป๋อ จิรายุ คุ้มสุวรรณวงค์ | POR JIRAYU"
+      };
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Interactive card spotlight
+      if (!reducedMotion) {
+        document.addEventListener("pointermove", function (evt) {
+          const card = evt.target.closest(".bento-card");
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", ((evt.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", ((evt.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        }, { passive: true });
+      }
+
+      /* =====================================================
+         2. MATH RENDERING, TOAST & CLIPBOARD
+      ===================================================== */
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      let toastTimer = null;
+
+      function showToast(msg, isErr) {
+        toastMsg.textContent = msg;
+        toastEl.classList.toggle("is-error", Boolean(isErr));
+        toastEl.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2500);
+      }
+
+      async function copyText(text, okMsg) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text); ok = true;
+          }
+        } catch (e) { ok = false; }
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+        }
+        showToast(ok ? (okMsg || "คัดลอกเรียบร้อยแล้ว") : "ไม่สามารถคัดลอกอัตโนมัติได้", !ok);
+      }
+
+      function renderMath(el) {
+        const target = el || document.body;
+        if (typeof window.renderMathInElement === "function") {
+          try {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+            return;
+          } catch (e) {}
+        }
+        // Clean readable offline fallback if CDN unavailable
+        const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+        const list = [];
+        let n;
+        while ((n = walker.nextNode())) if (n.nodeValue && n.nodeValue.indexOf("$") !== -1) list.push(n);
+        list.forEach(function (node) {
+          node.nodeValue = node.nodeValue
+            .replace(/\$\$/g, "").replace(/\$/g, "")
+            .replace(/\\mathbb\{R\}/g, "ℝ").replace(/\\mathbb\{Z\}/g, "ℤ").replace(/\\mathbb\{C\}/g, "ℂ")
+            .replace(/\\Delta/g, "Δ").replace(/\\neq/g, "≠").replace(/\\le/g, "≤").replace(/\\ge/g, "≥")
+            .replace(/\\implies/g, "⇒").replace(/\\iff/g, "⇔").replace(/\\forall/g, "∀").replace(/\\exists/g, "∃")
+            .replace(/\\in/g, "∈").replace(/\\notin/g, "∉").replace(/\\subset/g, "⊂").replace(/\\subseteq/g, "⊆")
+            .replace(/\\setminus/g, "\\").replace(/\\sim/g, "~").replace(/\\infty/g, "∞").replace(/\\pm/g, "±")
+            .replace(/\\pi/g, "π").replace(/\\theta/g, "θ").replace(/\\lambda/g, "λ").replace(/\\neg/g, "¬")
+            .replace(/\\quad|\\qquad|\\;/g, " ");
+        });
+      }
+
+      /* =====================================================
+         3. CORE MATH ENGINE
+      ===================================================== */
+      function computeF(x, y) {
+        const b = x * (x * x - 3 * y * y);
+        return x * x + y * y + 3 * Math.cbrt((b * b) / 4);
+      }
+
+      function solveDepressedCubic(A, B) {
+        const delta = -4 * A * A * A - 27 * B * B;
+        const eps = 1e-8;
+        let roots = [], type = "";
+        if (Math.abs(A) < eps && Math.abs(B) < eps) {
+          roots = [0]; type = "triple";
+        } else if (delta > eps) {
+          const r = 2 * Math.sqrt(-A / 3);
+          const arg = Math.max(-1, Math.min(1, ((3 * B) / (2 * A)) * Math.sqrt(-3 / A)));
+          const phi = Math.acos(arg) / 3;
+          roots = [r * Math.cos(phi), r * Math.cos(phi - 2 * Math.PI / 3), r * Math.cos(phi - 4 * Math.PI / 3)].sort(function (u, v) { return u - v; });
+          type = "three";
+        } else if (Math.abs(delta) <= eps) {
+          roots = [-(3 * B) / (2 * A), (3 * B) / A].sort(function (u, v) { return u - v; });
+          type = "double";
+        } else {
+          const d = (B * B) / 4 + (A * A * A) / 27;
+          const sq = Math.sqrt(Math.max(0, d));
+          roots = [Math.cbrt(-B / 2 + sq) + Math.cbrt(-B / 2 - sq)];
+          type = "one";
+        }
+        return { delta: delta, roots: roots, type: type };
+      }
+
+      function formatPoly(c3, c2, c1, c0) {
+        const parts = [];
+        function add(k, s) {
+          if (Math.abs(k) < 1e-10) return;
+          const sign = k >= 0 ? (parts.length ? " + " : "") : (parts.length ? " - " : "-");
+          const a = Math.abs(k);
+          parts.push(sign + (s && Math.abs(a - 1) < 1e-10 ? "" : Number(a.toFixed(4))) + s);
+        }
+        add(c3, "x³"); add(c2, "x²"); add(c1, "x"); add(c0, "");
+        return (parts.length ? parts.join("") : "0") + " = 0";
+      }
+
+      function solveGeneral(c3, c2, c1, c0) {
+        const eps = 1e-10;
+        if (Math.abs(c3) > eps) {
+          const a = c3, b = c2, c = c1, d = c0;
+          const shift = -b / (3 * a);
+          const A = (3 * a * c - b * b) / (3 * a * a);
+          const B = (2 * b * b * b - 9 * a * b * c + 27 * a * a * d) / (27 * a * a * a);
+          const res = solveDepressedCubic(A, B);
+          const roots = res.roots.map(function (p) { return p + shift; });
+          return {
+            degree: 3, eqStr: formatPoly(c3, c2, c1, c0),
+            symmetry: Math.abs(c2) < eps && Math.abs(c0) < eps ? "ฟังก์ชันคี่ (Odd)" : "ไม่สมมาตรมาตรฐาน",
+            disc: res.delta, roots: roots,
+            cls: res.type === "three" ? "รากจริงแตกต่างกัน 3 ค่า (Δ > 0)"
+              : res.type === "double" ? "รากจริงแตกต่างกัน 2 ค่า (รากซ้ำสอง, Δ = 0)"
+              : res.type === "triple" ? "รากจริง 1 ค่า (รากสามซ้ำ, A = B = 0)"
+              : "รากจริง 1 ค่า + เชิงซ้อนสังยุค 2 ค่า (Δ < 0)",
+            steps: [
+              "1. สมการดีกรี 3: " + formatPoly(c3, c2, c1, c0),
+              "2. เลื่อนตัวแปร x = p + (" + shift.toFixed(4) + ") กำจัดพจน์ x²",
+              "3. Depressed Cubic: p³ + (" + A.toFixed(4) + ")p + (" + B.toFixed(4) + ") = 0",
+              "4. Discriminant Δ = -4A³ - 27B² = " + res.delta.toFixed(4),
+              "5. คำตอบรากจริง: " + roots.map(function (r) { return r.toFixed(4); }).join(", ")
+            ]
+          };
+        }
+        if (Math.abs(c2) > eps) {
+          const a = c2, b = c1, c = c0, disc = b * b - 4 * a * c;
+          let roots = [], cls = "";
+          if (disc > eps) { const s = Math.sqrt(disc); roots = [(-b - s) / (2 * a), (-b + s) / (2 * a)].sort(function (u, v) { return u - v; }); cls = "รากจริงแตกต่างกัน 2 ค่า (Δ > 0)"; }
+          else if (Math.abs(disc) <= eps) { roots = [-b / (2 * a)]; cls = "รากจริงซ้ำสอง 1 ค่า (Δ = 0)"; }
+          else { cls = "ไม่มีรากจริงใน ℝ (Δ < 0)"; }
+          return {
+            degree: 2, eqStr: formatPoly(0, c2, c1, c0),
+            symmetry: Math.abs(c1) < eps ? "ฟังก์ชันคู่ (Even)" : "สมมาตรรอบ x = " + (-b / (2 * a)).toFixed(3),
+            disc: disc, roots: roots, cls: cls,
+            steps: [
+              "1. สมการกำลังสอง: " + formatPoly(0, c2, c1, c0),
+              "2. Discriminant Δ = b² - 4ac = " + disc.toFixed(4),
+              "3. สูตร x = (-b ± √Δ)/(2a) → " + (roots.length ? roots.map(function (r) { return r.toFixed(4); }).join(", ") : "ไม่มีใน ℝ")
+            ]
+          };
+        }
+        if (Math.abs(c1) > eps) {
+          const r = -c0 / c1;
+          return { degree: 1, eqStr: formatPoly(0, 0, c1, c0), symmetry: "เชิงเส้น", disc: null, roots: [r], cls: "สมการเชิงเส้น: 1 รากจริง", steps: ["1. ย้ายข้างและหารได้ x = " + r.toFixed(4)] };
+        }
+        return { degree: 0, eqStr: formatPoly(0, 0, 0, c0), symmetry: "ค่าคงที่", disc: null, roots: [], cls: Math.abs(c0) < eps ? "เอกลักษณ์ 0 = 0" : "สมการขัดแย้ง", steps: ["ไม่มีตัวแปร x"] };
+      }
+
+      /* =====================================================
+         4. HERO AMBIENT OBSERVATORY CANVAS
+      ===================================================== */
+      const heroCanvas = document.getElementById("heroCanvas");
+      const heroCtx = heroCanvas ? heroCanvas.getContext("2d") : null;
+      const heroReadout = document.getElementById("heroReadout");
+      let heroPhase = 0, heroVisible = true;
+
+      function drawHeroFrame() {
+        if (!heroCanvas || !heroCtx || !heroVisible) return;
+        const size = heroCanvas.clientWidth || 320;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const px = Math.round(size * dpr);
+        if (heroCanvas.width !== px || heroCanvas.height !== px) { heroCanvas.width = px; heroCanvas.height = px; }
+
+        const ctx = heroCtx;
+        ctx.save(); ctx.scale(dpr, dpr);
+        const half = size / 2, scale = half / 1.24;
+        ctx.fillStyle = "#060914"; ctx.fillRect(0, 0, size, size);
+
+        // Polar concentric rings
+        [0.45, 0.75, 1].forEach(function (rr, i) {
+          ctx.strokeStyle = i === 2 ? "rgba(139,124,255,0.34)" : "rgba(139,124,255,0.12)";
+          ctx.setLineDash(i === 2 ? [4, 5] : []);
+          ctx.beginPath(); ctx.arc(half, half, rr * scale, 0, Math.PI * 2); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Axes
+        ctx.strokeStyle = "rgba(155,170,208,0.16)";
+        ctx.beginPath(); ctx.moveTo(0, half); ctx.lineTo(size, half); ctx.moveTo(half, 0); ctx.lineTo(half, size); ctx.stroke();
+
+        // Glowing P-02 Star Boundary
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const th = (i / 360) * Math.PI * 2;
+          const c3 = Math.abs(Math.cos(3 * th));
+          const r = 1 / Math.sqrt(1 + 3 * Math.cbrt((c3 * c3) / 4));
+          const x = half + r * Math.cos(th) * scale, y = half - r * Math.sin(th) * scale;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        const grad = ctx.createRadialGradient(half, half, 4, half, half, scale);
+        grad.addColorStop(0, "rgba(61, 220, 132, 0.28)");
+        grad.addColorStop(0.65, "rgba(139, 124, 255, 0.14)");
+        grad.addColorStop(1, "rgba(232, 182, 76, 0.05)");
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.strokeStyle = "#3DDC84"; ctx.lineWidth = 2; ctx.stroke();
+
+        // 6 Golden Cusps
+        const cusps = [Math.PI/6, Math.PI/2, 5*Math.PI/6, 7*Math.PI/6, 3*Math.PI/2, 11*Math.PI/6];
+        cusps.forEach(function (ang) {
+          const x = half + Math.cos(ang) * scale, y = half - Math.sin(ang) * scale;
+          ctx.fillStyle = "rgba(232,182,76,0.28)";
+          ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFE39A";
+          ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Animated Homotopy Pulse Point
+        const s = reducedMotion ? 0.35 : (0.5 - 0.5 * Math.cos(heroPhase));
+        const ang = reducedMotion ? 0.65 : heroPhase * 0.35;
+        const bx = 0.52 * Math.cos(ang), by = 0.52 * Math.sin(ang);
+        const hx = (1 - s) * bx, hy = (1 - s) * by;
+
+        ctx.strokeStyle = "rgba(139,124,255,0.65)"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(half, half); ctx.lineTo(half + bx * scale, half - by * scale); ctx.stroke();
+
+        ctx.fillStyle = "#E8B64C";
+        ctx.beginPath(); ctx.arc(half + bx * scale, half - by * scale, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "#8B7CFF";
+        ctx.beginPath(); ctx.arc(half + hx * scale, half - hy * scale, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 1.6; ctx.stroke();
+
+        ctx.restore();
+        if (heroReadout) heroReadout.textContent = "s = " + s.toFixed(2) + " | Δ > 0";
+
+        if (!reducedMotion) {
+          heroPhase += 0.016;
+          requestAnimationFrame(drawHeroFrame);
+        }
+      }
+
+      /* =====================================================
+         5. ROUTING & NAVIGATION
+      ===================================================== */
+      const views = document.querySelectorAll(".view");
+      const allRouteLinks = document.querySelectorAll("[data-route]");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const menuTrigger = document.getElementById("menuTrigger");
+
+      function navigate(route, push) {
+        const r = ROUTES[route] ? route : "home";
+        views.forEach(function (v) { v.classList.toggle("is-active", v.id === "view-" + r); });
+        allRouteLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("data-route") === r); });
+        if (mobileDrawer) mobileDrawer.classList.remove("is-open");
+        if (menuTrigger) menuTrigger.setAttribute("aria-expanded", "false");
+        document.title = ROUTES[r];
+        if (push !== false && window.location.hash !== "#" + r) history.pushState(null, "", "#" + r);
+        window.scrollTo({ top: 0, behavior: "auto" });
+
+        heroVisible = (r === "home");
+        if (r === "home") requestAnimationFrame(drawHeroFrame);
+        if (r === "p-02") requestAnimationFrame(drawP2Dual);
+        if (r === "lab") requestAnimationFrame(drawPolyCanvas);
+      }
+
+      document.addEventListener("click", function (e) {
+        const link = e.target.closest("[data-route]");
+        if (link) { e.preventDefault(); navigate(link.getAttribute("data-route"), true); return; }
+        const jump = e.target.closest("[data-jump-lesson]");
+        if (jump) { renderLesson(jump.getAttribute("data-jump-lesson")); navigate("learn", true); }
+      });
+
+      menuTrigger.addEventListener("click", function () {
+        const open = mobileDrawer.classList.toggle("is-open");
+        menuTrigger.setAttribute("aria-expanded", String(open));
+      });
+      window.addEventListener("hashchange", function () { navigate((location.hash || "#home").replace("#", ""), false); });
+
+      const progressBar = document.getElementById("readingProgress");
+      let scTick = false;
+      window.addEventListener("scroll", function () {
+        if (!scTick) {
+          requestAnimationFrame(function () {
+            const top = window.scrollY || document.documentElement.scrollTop;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, top / max)) : 0).toFixed(4) + ")";
+            scTick = false;
+          });
+          scTick = true;
+        }
+      }, { passive: true });
+
+      /* =====================================================
+         6. PRINCIPLES, 12 LESSONS (WITH MASTERY TRACKER), RESEARCH, DICTIONARY
+      ===================================================== */
+      const PRINCIPLES = [
+        { id: "01", name: "Principle of Understanding", th: "เข้าใจความหมาย นิยาม และโครงสร้างก่อนจดจำสูตร", en: "Understand meaning and structure before memorizing formulas.", ex: "เข้าใจว่า Δ = -4A³ - 27B² มาจากผลคูณค่าสุดขีด f(p+)f(p-) ของพหุนามกำลังสาม", why: "แม้ลืมสูตรก็สามารถสร้างขึ้นมาใหม่ได้ และรู้เงื่อนไขการใช้งานจริง" },
+        { id: "02", name: "Principle of Verification", th: "ตรวจสอบทุกสมมติฐานและการคำนวณก่อนยอมรับข้อสรุป", en: "Verify every assumption and algebraic step before accepting conclusions.", ex: "พิสูจน์ว่า c ≠ 0 ทุกจุดที่ Δ ≥ 0 ก่อนแปลงเป็น Affine Chart x = a/c", why: "ป้องกันการหารด้วยศูนย์หรือสมมติฐานซ่อนเร้นที่ทำให้บทพิสูจน์พัง" },
+        { id: "03", name: "Principle of Logical Consistency", th: "เหตุผลทุกบรรทัดต้องเชื่อมโยงสอดคล้องกันโดยไม่กระโดดข้ามขั้น", en: "Every inferential step must remain logically consistent.", ex: "แสดงทั้งความต่อเนื่องของ Homotopy และความเป็น Homeomorphism ระหว่าง V กับ R₃", why: "ความน่าเชื่อถือทางคณิตศาสตร์อยู่ที่ความแน่นหนาของเหตุผล" },
+        { id: "04", name: "Principle of Counterexamples", th: "ทดสอบข้อสรุปด้วยตัวอย่างโต้แย้งและกรณีขอบเขตเสมอ", en: "Actively test claims against counterexamples and boundary cases.", ex: "ทดสอบ x = 0.5 เพื่อหักล้างข้อความ 'ทุกจำนวนจริง x ทำให้ x² > x'", why: "ตัวอย่างโต้แย้งเพียงหนึ่งเดียวเปิดเผยจุดอ่อนของข้อสันนิษฐานได้ทันที" },
+        { id: "05", name: "Principle of Mathematical Precision", th: "ระบุนิยาม ตัวแปร โดเมน เงื่อนไข และขอบเขตให้ชัดเจน", en: "State every definition, domain, condition, and scope precisely.", ex: "ระบุ a, m, c, p ∈ ℝ และ (a,m,c) ≠ (0,0,0) เพื่อให้เกิดจุดใน RP²", why: "ป้องกันการสรุปเกินขอบเขตของโดเมนที่ศึกษา" },
+        { id: "06", name: "Principle of Independent Thinking", th: "สนับสนุนการตั้งคำถาม มองหลายมุม และทดลองคิดด้วยตนเอง", en: "Encourage questioning, exploration, and independent mathematical thinking.", ex: "เชื่อมพีชคณิตกำลังสามเข้ากับเรขาคณิตโปรเจกทีฟและทอพอโลยีใน P-02", why: "เปลี่ยนผู้เรียนจากการทำซ้ำให้เป็นผู้สร้างความเข้าใจและแนวคิดใหม่" }
+      ];
+
+      document.getElementById("principlesGrid").innerHTML = PRINCIPLES.map(function (p) {
+        return '<article class="bento-card" style="margin-bottom:0;">' +
+          '<span class="badge badge--gold en">PRINCIPLE ' + p.id + '</span>' +
+          '<h2 class="en" style="font-size:1.18rem; margin:0.65rem 0 0.35rem;">' + p.name + '</h2>' +
+          '<p style="margin:0 0 0.35rem;">' + p.th + '</p>' +
+          '<p class="en" style="margin:0 0 0.85rem; color:var(--purple); font-size:0.89rem;">' + p.en + '</p>' +
+          '<div class="subcard" style="margin-bottom:0.65rem;"><div style="font-size:0.78rem; color:var(--gold); font-weight:600;">ตัวอย่างการนำไปใช้</div><div style="font-size:0.9rem; color:var(--text-muted);">' + p.ex + '</div></div>' +
+          '<div style="font-size:0.88rem; color:var(--text-muted);"><strong style="color:var(--green);">เหตุผลที่สำคัญ:</strong> ' + p.why + '</div>' +
+        '</article>';
+      }).join("");
+
+      const LESSONS = [
+        { id:"algebra", cat:"Algebra", title:"พหุนามและทฤษฎีบทตัวประกอบ (Factor Theorem)", intro:"พีชคณิตอธิบายความสัมพันธ์เชิงโครงสร้าง การแยกตัวประกอบคือรากฐานของสมการทุกดีกรี", def:"พหุนามดีกรี $n$ บน $\\mathbb{R}$ คือ $P(x) = a_n x^n + \\dots + a_0$ โดย $a_n \\neq 0$", principle:"การหารากสมมูลกับการแยกตัวประกอบเชิงเส้น $(x-r)$", formula:"$$P(x) = (x-r)Q(x) + P(r), \\quad P(r)=0 \\iff (x-r)\\mid P(x)$$", derivation:"เศษเหลือจากการหารด้วยพหุนามดีกรี 1 เป็นค่าคงที่ $R$ เมื่อแทน $x=r$ ได้ $R=P(r)$", example:"$x^3 - 6x^2 + 11x - 6$: $P(1)=0$ หารสังเคราะห์ได้ $(x-1)(x-2)(x-3)$", proof:"ขาไป: $P(r)=0 \\implies P(x)=(x-r)Q(x)$ ขากลับ: $(x-r)\\mid P(x) \\implies P(r)=0$", mistakes:"ลืมเงื่อนไข $a_n \\neq 0$ หรือคิดว่าพหุนามไร้รากจริงจะแยกตัวประกอบไม่ได้เลย", q:"$(x+2)$ เป็นตัวประกอบของ $x^3+3x^2-4$ หรือไม่?", a:"เป็น เพราะ $P(-2) = -8+12-4 = 0$ และแยกได้เป็น $(x+2)^2(x-1)$", sum:"รากและตัวประกอบเชิงเส้นคือสิ่งเดียวกันในมุมมองพีชคณิต" },
+        { id:"equations", cat:"Equations", title:"การลดรูปสมการกำลังสาม (Depressed Cubic)", intro:"การเลื่อนแกนตัวแปรกำจัดพจน์กำลังสองออก นำไปสู่รูปมาตรฐานที่ใช้ในงาน P-02", def:"Depressed Cubic คือ $p^3 + Ap + B = 0$ โดย $A,B \\in \\mathbb{R}$", principle:"แทน $x = p - \\frac{b}{3a}$ เพื่อย้ายจุดเปลี่ยนเว้าของกราฟมาบนแกน $p=0$", formula:"$$x = p - \\frac{b}{3a} \\implies p^3 + Ap + B = 0$$", derivation:"แทน $x=p+h$ ใน $x^3 + \\frac{b}{a}x^2 + \\dots = 0$ ตั้งสัมประสิทธิ์ $p^2$ คือ $3h+\\frac{b}{a}=0$ ได้ $h=-\\frac{b}{3a}$", example:"$x^3 - 3x^2 + 4 = 0$: แทน $x=p+1$ ได้ $p^3 - 3p + 2 = (p-1)^2(p+2)=0 \\implies x=2, -1$", proof:"เมื่อกระจายพจน์กำลังสอง $(p-\\frac{b}{3a})^3 + \\frac{b}{a}(p-\\frac{b}{3a})^2$ พจน์ $p^2$ ตัดกันเป็น 0 เสมอ", mistakes:"ลืมย้อนค่าจาก $p$ กลับไปเป็น $x = p - \\frac{b}{3a}$", q:"ลดรูป $x^3+6x^2+12x+7=0$ และหารากจริง", a:"แทน $x=p-2$ ได้ $p^3-1=0 \\implies p=1 \\implies x=-1$", sum:"การเปลี่ยนตัวแปรช่วยลดความซับซ้อนโดยไม่เสียข้อมูลรากเดิม" },
+        { id:"functions", cat:"Functions", title:"ฟังก์ชันหนึ่งต่อหนึ่ง ทั่วถึง และอินเวอร์ส", intro:"สมบัติ Injective และ Surjective กำหนดว่ากระบวนการจับคู่สามารถย้อนกลับได้อย่างไม่กำกวมหรือไม่", def:"Injective: $f(x_1)=f(x_2)\\implies x_1=x_2$, Surjective: $\\forall y\\in B, \\exists x\\in A, f(x)=y$", principle:"$f: A\\to B$ มีอินเวอร์สก็ต่อเมื่อ $f$ เป็น Bijective", formula:"$$f^{-1}(f(x))=x, \\qquad f(f^{-1}(y))=y$$", derivation:"ความทั่วถึงรับประกันว่ามีคู่ย้อนกลับ และความหนึ่งต่อหนึ่งรับประกันว่ามีเพียงหนึ่งเดียว", example:"$f(x)=2x-3$ บน $\\mathbb{R}\\to\\mathbb{R}$ เป็น Bijective มี $f^{-1}(y)=\\frac{y+3}{2}$", proof:"ถ้ามี $g$ ที่ $g\\circ f=\\mathrm{id}_A$ และ $f\\circ g=\\mathrm{id}_B$ จะบังคับให้ $f$ เป็นทั้ง Injective และ Surjective", mistakes:"ลืมตรวจสอบโดเมน เช่น $x^2$ ไม่เป็น Bijective บน $\\mathbb{R}\\to\\mathbb{R}$", q:"$f(x)=x^3+x$ บน $\\mathbb{R}$ เป็น Injective หรือไม่?", a:"เป็น เพราะ $f'(x)=3x^2+1 > 0$ ทุก $x\\in\\mathbb{R}$", sum:"โดเมนและโคโดเมนคือหัวใจของการตัดสินการมีอินเวอร์ส" },
+        { id:"geometry", cat:"Geometry", title:"พิกัดเอกพันธุ์และระนาบโปรเจกทีฟจริง (RP²)", intro:"ใน $\\mathbb{R}P^2$ ทุกเส้นตรงสองเส้นตัดกันเสมอ รวมถึงเส้นขนานที่ตัดกัน ณ จุดที่ระยะอนันต์", def:"$\\mathbb{R}P^2 = (\\mathbb{R}^3\\setminus\\{0\\})/\\sim$ โดย $(a,m,c)\\sim(\\lambda a,\\lambda m,\\lambda c), \\lambda\\neq 0$", principle:"ส่วนที่ $c\\neq 0$ สมมูลกับระนาบจริง $\\mathbb{R}^2$ ผ่าน Affine Chart $x=a/c, y=m/c$", formula:"$$[a:m:c] = \\left[\\frac{a}{c}:\\frac{m}{c}:1\\right] \\quad (c\\neq 0)$$", derivation:"เลือก $\\lambda=1/c$ ทำให้ทุกเส้นตรงผ่านจุดกำเนิดที่ไม่ขนานระนาบ $c=0$ ตัดระนาบ $c=1$ ที่จุดเดียว", example:"เส้นขนาน $Y-2X-Z=0$ และ $Y-2X+3Z=0$ ตัดกันที่ $[1:2:0]$", proof:"ความสัมพันธ์ $\\sim$ เป็นความสัมพันธ์สมมูล และสมการเอกพันธุ์นิยามเซตศูนย์บน $\\mathbb{R}P^2$ ได้ดี", mistakes:"เขียน $[0:0:0]$ ซึ่งไม่นิยามใน $\\mathbb{R}P^2$", q:"$[2:-4:2]$ และ $[-1:2:-1]$ เป็นจุดเดียวกันหรือไม่?", a:"เป็นจุดเดียวกัน เพราะ $(-1,2,-1)=-\\frac{1}{2}(2,-4,2)$", sum:"พิกัดเอกพันธุ์ช่วยลดปัญหา 3 ตัวแปรอย่าง P-02 ลงสู่ระนาบ 2 มิติได้" },
+        { id:"trigonometry", cat:"Trigonometry", title:"เอกลักษณ์มุมสามเท่ากับรากจริงของสมการกำลังสาม", intro:"เมื่อ $\\Delta > 0$ เอกลักษณ์มุมสามเท่าให้รากจริงทั้งสามค่าออกมาอย่างตรงไปตรงมา", def:"$\\cos(3\\theta)$ เขียนในรูปพหุนามกำลังสามของ $\\cos\\theta$ ได้พอดี", principle:"แทน $p = 2\\sqrt{-A/3}\\cos\\theta$ เพื่อเปลี่ยน $p^3+Ap+B=0$ เป็น $\\cos(3\\theta)=K$", formula:"$$\\cos(3\\theta) = 4\\cos^3\\theta - 3\\cos\\theta$$", derivation:"กระจาย $\\cos(2\\theta+\\theta) = (2\\cos^2\\theta-1)\\cos\\theta - 2(1-\\cos^2\\theta)\\cos\\theta$", example:"$p^3-3p-1=0$: แทน $p=2\\cos\\theta$ ได้ $\\cos(3\\theta)=\\frac{1}{2}$ จึงได้ 3 รากจริง", proof:"เมื่อ $\\Delta>0$ จะได้ $|K| = \\sqrt{\\frac{27B^2}{-4A^3}} < 1$ จึงมีมุมจริง 3 ค่าเสมอ", mistakes:"ใช้สูตรโดยไม่เช็ค $A<0$ และ $\\Delta>0$", q:"สร้างสมการพหุนามที่มี $x=\\cos(20^\\circ)$ เป็นราก", a:"$4x^3-3x=\\cos(60^\\circ)=\\frac{1}{2} \\implies 8x^3-6x-1=0$", sum:"ตรีโกณมิติเป็นสะพานเชื่อมสู่รากจริงของสมการพีชคณิตกำลังสาม" },
+        { id:"calculus", cat:"Calculus", title:"อนุพันธ์ จุดวิกฤต และที่มาของ Discriminant", intro:"แคลคูลัสเผยภาพเรขาคณิตเบื้องหลังเงื่อนไข $\\Delta = -4A^3 - 27B^2 > 0$", def:"จุดวิกฤตคือค่า $p_0$ ที่ $f'(p_0) = 0$", principle:"กราฟกำลังสามตัดแกน $X$ สามจุดก็ต่อเมื่อจุดสูงสุดสัมพัทธ์อยู่เหนือแกนและจุดต่ำสุดอยู่ใต้แกน", formula:"$$f(p_+)f(p_-) = B^2 + \\frac{4A^3}{27} = -\\frac{\\Delta}{27}$$", derivation:"เมื่อ $A<0$ แทนจุดวิกฤต $p_\\pm = \\pm\\sqrt{-A/3}$ ลงใน $f(p)$ แล้วคูณกัน", example:"$f(p)=p^3-3p+1$: $f(-1)=3>0, f(1)=-1<0$ ผลคูณ $-3<0$ จึงมี 3 รากจริง", proof:"$A\\ge 0 \\implies f'\\ge 0$ มี 1 รากจริง; $A<0$ มี 3 รากจริง $\\iff f(p_-)f(p_+)<0 \\iff \\Delta>0$", mistakes:"เหมารวมว่า $f'(p_0)=0$ ต้องเป็นจุดสุดขีดเสมอ (เช่น $p^3$ ที่ $p=0$)", q:"หาค่า $B$ ที่ทำให้ $p^3-12p+B=0$ มี 3 รากจริงแตกต่างกัน", a:"จุดวิกฤต $\\pm 2$ ต้องให้ $f(-2)>0>f(2) \\implies -16 < B < 16$", sum:"แคลคูลัสเปลี่ยนสูตรพีชคณิต $\\Delta$ ให้เห็นภาพยอดเขากับหุบเขาคร่อมแกน $X$" },
+        { id:"number-theory", cat:"Number Theory", title:"การหารลงตัวและขั้นตอนวิธีของยุคลิด", intro:"ขั้นตอนวิธีของยุคลิดหา ห.ร.ม. โดยลดขนาดปัญหาอย่างรวดเร็วด้วยสมบัติคงตัว", def:"$d\\mid n$ หมายถึงมี $k\\in\\mathbb{Z}$ ที่ $n=dk$", principle:"$\\gcd(a,b) = \\gcd(b,r)$ เมื่อ $a = bq + r$", formula:"$$a = bq + r \\;(0\\le r < b) \\implies \\gcd(a,b) = \\gcd(b,r)$$", derivation:"เซตตัวหารร่วมของ $(a,b)$ และ $(b,r)$ เป็นเซตเดียวกันทุกประการ", example:"$\\gcd(252,105) = \\gcd(105,42) = \\gcd(42,21) = 21$", proof:"ลำดับเศษเหลือลดลงโดยแท้และไม่ติดลบ จึงสิ้นสุดที่ 0 ในขั้นจำกัด", mistakes:"คิดว่า $\\gcd(a,0)=0$ ที่ถูกคือ $|a|$ เมื่อ $a\\neq 0$", q:"หา $\\gcd(168,70)$", a:"$168=2(70)+28, 70=2(28)+14, 28=2(14)+0$ ตอบ $14$", sum:"การรักษาสมบัติคงตัวขณะลดขนาดปัญหาคือหัวใจของทฤษฎีจำนวน" },
+        { id:"logic", cat:"Mathematical Logic", title:"ตรรกศาสตร์การพิสูจน์และตัวอย่างโต้แย้ง", intro:"โครงสร้างตรรกะที่แม่นยำช่วยเลือกวิธีพิสูจน์ที่คมชัดและป้องกันเหตุผลวิบัติ", def:"$P\\implies Q$ เป็นเท็จเฉพาะเมื่อ $P$ จริงและ $Q$ เท็จ", principle:"แย้งสลับที่ $(P\\implies Q)\\equiv(\\neg Q\\implies\\neg P)$ และนิเสธตัวบ่งปริมาณ $\\neg(\\forall x, P)\\equiv\\exists x,\\neg P$", formula:"$$(P\\implies Q)\\equiv(\\neg Q\\implies\\neg P)$$", derivation:"ตรวจสอบตารางค่าความจริงครบทั้ง 4 กรณี พบค่าความจริงตรงกันทั้งหมด", example:"พิสูจน์ว่าถ้า $n^2$ คู่ แล้ว $n$ คู่ โดยสมมติ $n=2k+1$ (คี่) แล้วแสดงว่า $n^2$ คี่", proof:"ความสมมูลเชิงตรรกะยืนยันว่าการพิสูจน์แย้งสลับที่สมบูรณ์เท่าการพิสูจน์ตรง", mistakes:"สับสนบทกลับ ($Q\\implies P$) กับแย้งสลับที่ ($\\neg Q\\implies\\neg P$)", q:"เขียนนิเสธของ 'สำหรับทุก $x\\in\\mathbb{R}$ มี $y\\in\\mathbb{R}$ ที่ $x+y=0$'", a:"'มี $x\\in\\mathbb{R}$ ที่สำหรับทุก $y\\in\\mathbb{R}$, $x+y\\neq 0$'", sum:"ตรรกศาสตร์คือรากฐานความถูกต้องของทุกบรรทัดในบทพิสูจน์" },
+        { id:"linear-algebra", cat:"Linear Algebra", title:"ความเป็นอิสระเชิงเส้นและดีเทอร์มิแนนต์", intro:"พีชคณิตเชิงเส้นอธิบายการแปลงเชิงเส้นและเรขาคณิตในมิติสูง", def:"$v_1,\\dots,v_k$ อิสระเชิงเส้นเมื่อ $c_1v_1+\\dots+c_kv_k=0 \\implies c_i=0$ ทั้งหมด", principle:"เมทริกซ์จัตุรัสผกผันได้ก็ต่อเมื่อ $\\det(M)\\neq 0$", formula:"$$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad - bc$$", derivation:"$|ad-bc|$ คือพื้นที่สี่เหลี่ยมด้านขนานของเวกเตอร์คอลัมน์ พื้นที่เป็น 0 แปลว่าทับแนวเดียวกัน", example:"$(1,2)$ และ $(3,5)$ มี $\\det = 5-6 = -1 \\neq 0$ จึงอิสระเชิงเส้น", proof:"เมื่อ $ad-bc\\neq 0$ จะมี $M^{-1}$ จึงได้ $Mx=0 \\implies x=0$", mistakes:"ใช้ $\\det(A+B)=\\det(A)+\\det(B)$ ซึ่งโดยทั่วไปผิด", q:"หา $k$ ที่ทำให้ $(2,k)$ และ $(4,6)$ ไม่อิสระเชิงเส้น", a:"$12 - 4k = 0 \\implies k = 3$", sum:"ดีเทอร์มิแนนต์วัดการขยายหรือยุบตัวของปริมาตรภายใต้การแปลงเชิงเส้น" },
+        { id:"real-analysis", cat:"Real Analysis", title:"ความต่อเนื่องและทฤษฎีบทค่าระหว่างกลาง (IVT)", intro:"เหตุผลแท้จริงที่สมการกำลังสามทุกสมการต้องมีรากจริงอย่างน้อยหนึ่งค่า", def:"$f$ ต่อเนื่องที่ $c$ ถ้า $\\forall\\epsilon>0,\\exists\\delta>0$ ที่ $|x-c|<\\delta \\implies |f(x)-f(c)|<\\epsilon$", principle:"IVT: ถ้า $f$ ต่อเนื่องบน $[a,b]$ และ $f(a)f(b)<0$ จะมี $c\\in(a,b)$ ที่ $f(c)=0$", formula:"$$f\\in C([a,b]),\\; f(a)f(b)<0 \\implies \\exists c\\in(a,b),\\; f(c)=0$$", derivation:"ใช้ Completeness Axiom กับเซต $S=\\{x\\in[a,b]: f(x)\\le 0\\}$ แล้วแสดงว่า $c=\\sup S$ ให้ $f(c)=0$", example:"$p^3+Ap+B$ ต่อเนื่องและเปลี่ยนเครื่องหมายจาก $-\\infty$ เป็น $+\\infty$ จึงมีรากจริงเสมอ", proof:"ทั้ง $f(c)<0$ และ $f(c)>0$ ขัดแย้งกับนิยาม $\\sup S$ โดยความต่อเนื่อง", mistakes:"ใช้ IVT บนฟังก์ชันที่ขาดตอน เช่น $1/x$ บน $[-1,1]$", q:"แสดงว่า $x^3+x-1=0$ มีรากจริงใน $(0,1)$", a:"$f(0)=-1<0, f(1)=1>0$ และต่อเนื่องบน $[0,1]$ โดย IVT จึงมีรากใน $(0,1)$", sum:"ความบริบูรณ์ของจำนวนจริงรับประกันว่ากราฟต่อเนื่องจะไม่กระโดดข้ามแกน" },
+        { id:"abstract-algebra", cat:"Abstract Algebra", title:"ริงพหุนามและโครงสร้างพีชคณิต ($F[x]$)", intro:"การมองพหุนามเป็นสมาชิกของริง $F[x]$ อธิบายความต่างของรากบนฟีลด์ต่างกัน", def:"ริงสลับที่มีเอกลักษณ์มี $(R,+)$ เป็นอาบีเลียนกรุปและการคูณแจกแจงได้", principle:"เมื่อ $F$ เป็นฟีลด์ $F[x]$ มีขั้นตอนวิธีการหารแบบยุคลิดเช่นเดียวกับ $\\mathbb{Z}$", formula:"$$f(x) = q(x)g(x) + r(x), \\quad r=0 \\text{ หรือ } \\deg(r)<\\deg(g)$$", derivation:"สมาชิกที่ไม่เป็นศูนย์ในฟีลด์มีอินเวอร์สการคูณ จึงลดพจน์ดีกรีสูงสุดได้ทีละขั้น", example:"$x^2+1$ ลดทอนไม่ได้ใน $\\mathbb{R}[x]$ แต่แยกเป็น $(x-i)(x+i)$ ได้ใน $\\mathbb{C}[x]$", proof:"ใช้อุปนัยเชิงคณิตศาสตร์บนดีกรีของ $f(x)$ เพื่อพิสูจน์การมีอยู่และความเป็นหนึ่งเดียว", mistakes:"สมมติว่า $ab=0 \\implies a=0$ หรือ $b=0$ ในทุกริง (ไม่จริงใน $\\mathbb{Z}_6$)", q:"ใน $\\mathbb{Z}_5[x]$ พหุนาม $x^2+1$ ลดทอนได้หรือไม่?", a:"ได้ เป็น $(x-2)(x-3)$ เพราะ $2^2+1\\equiv 0, 3^2+1\\equiv 0 \\pmod 5$", sum:"สมบัติการแยกตัวประกอบขึ้นอยู่กับฟีลด์ฐานที่พิจารณา" },
+        { id:"topology", cat:"Topology", title:"โฮโมโทปี เซตรูปดาว และ Contractibility", intro:"แนวคิดหลักที่ปิดบทพิสูจน์ของงาน P-02 ในระนาบโปรเจกทีฟจริง", def:"$X$ เป็น Contractible ถ้ามี $H: X\\times[0,1]\\to X$ ต่อเนื่องที่ $H(x,0)=x$ และ $H(x,1)=x_0$", principle:"ทุก Star-shaped Region ใน $\\mathbb{R}^n$ หดตัวเป็นเส้นตรงสู่จุดศูนย์กลางได้ จึงเป็น Contractible", formula:"$$H(x, s) = (1 - s)x + s x_0, \\qquad s\\in[0,1]$$", derivation:"นิยามเซตรูปดาวรับประกันว่า $(1-s)x + s x_0 \\in S$ ทุก $s\\in[0,1]$ และสูตรต่อเนื่องทันที", example:"ใน P-02, $f(tx,ty)=t^2 f(x,y)$ ทำให้ $V$ เป็น Star-shaped รอบ $(0,0)$ และ Contractible", proof:"$H$ ต่อเนื่อง มีภาพอยู่ใน $S$ ทั้งหมด และ $H(\\cdot,0)=\\mathrm{id}_S, H(\\cdot,1)=c_{x_0}$", mistakes:"สับสน Connected กับ Contractible (เช่น วงกลม $S^1$ เชื่อมโยงแต่ไม่ Contractible)", q:"$\\mathbb{R}^2\\setminus\\{(0,0)\\}$ เป็น Star-shaped หรือไม่?", a:"ไม่เป็น เพราะเส้นเชื่อมจุดศูนย์กลาง $x_0$ กับ $-x_0$ ต้องผ่าน $(0,0)$", sum:"Homogeneity แปลงปัญหาทอพอโลยีซับซ้อนให้กลายเป็นการหดตัวเชิงเส้นตรงที่ชัดเจน" }
+      ];
+
+      const PROG_KEY = "por_jirayu_lesson_progress_v2";
+      function getCompleted() { try { return JSON.parse(localStorage.getItem(PROG_KEY) || "[]"); } catch (e) { return []; } }
+      function setCompleted(arr) { try { localStorage.setItem(PROG_KEY, JSON.stringify(arr)); } catch (e) {} }
+
+      let activeLessonId = LESSONS[0].id;
+
+      function updateLessonRing() {
+        const done = getCompleted();
+        const count = done.length;
+        const arc = document.getElementById("lessonRingArc");
+        const txt = document.getElementById("lessonProgressText");
+        const circ = 150.8;
+        if (arc) arc.style.strokeDashoffset = (circ * (1 - count / LESSONS.length)).toFixed(1);
+        if (txt) txt.textContent = count + " / " + LESSONS.length + " บทเรียน";
+      }
+
+      function renderLessonSidebar() {
+        const done = getCompleted();
+        document.getElementById("lessonNavList").innerHTML = LESSONS.map(function (l, i) {
+          const isDone = done.indexOf(l.id) !== -1;
+          const active = l.id === activeLessonId ? " is-active" : "";
+          return '<button type="button" class="lesson-nav-btn' + active + '" data-lesson-id="' + l.id + '">' +
+            '<span><span class="num" style="opacity:0.6; margin-right:6px;">' + String(i + 1).padStart(2, "0") + '</span>' + l.cat + '</span>' +
+            (isDone ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3DDC84" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>' : '<span style="opacity:0.5;">&rsaquo;</span>') +
+          '</button>';
+        }).join("");
+        updateLessonRing();
+      }
+
+      function renderLesson(id) {
+        const l = LESSONS.find(function (x) { return x.id === id; }) || LESSONS[0];
+        activeLessonId = l.id;
+        const isDone = getCompleted().indexOf(l.id) !== -1;
+        renderLessonSidebar();
+
+        const box = document.getElementById("lessonContent");
+        box.innerHTML =
+          '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.85rem;">' +
+            '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;"><span class="badge badge--gold en">' + l.cat + '</span><span class="badge badge--green en">10-Step Lesson</span></div>' +
+            '<button type="button" id="toggleDoneBtn" class="btn btn--sm ' + (isDone ? 'btn--done' : 'btn--purple') + '">' + (isDone ? 'เรียนจบแล้ว (ยกเลิก)' : 'ทำเครื่องหมายว่าเรียนจบแล้ว') + '</button>' +
+          '</div>' +
+          '<h2 style="font-size:1.42rem; margin:0 0 1rem;">' + l.title + '</h2>' +
+          '<div class="step-card"><div class="step-kicker">1. บทนำ (Introduction)</div><p style="margin:0;">' + l.intro + '</p></div>' +
+          '<div class="step-card"><div class="step-kicker">2. นิยาม (Definition)</div><p style="margin:0;">' + l.def + '</p></div>' +
+          '<div class="step-card"><div class="step-kicker">3. หลักการ (Core Principle)</div><p style="margin:0;">' + l.principle + '</p></div>' +
+          '<div class="math-box math-box--gold"><div class="step-kicker">4. สูตรที่เกี่ยวข้อง (Key Formula)</div><div>' + l.formula + '</div></div>' +
+          '<div class="step-card"><div class="step-kicker">5. ที่มาของสูตร (Derivation)</div><p style="margin:0;">' + l.derivation + '</p></div>' +
+          '<div class="step-card"><div class="step-kicker">6. ตัวอย่างพร้อมวิธีทำ (Worked Example)</div><p style="margin:0;">' + l.example + '</p></div>' +
+          '<div class="math-box"><div class="step-kicker">7. การพิสูจน์ (Proof Outline)</div><p style="margin:0;">' + l.proof + '</p></div>' +
+          '<div class="math-box math-box--pink"><div class="step-kicker" style="color:var(--pink);">8. ข้อผิดพลาดที่พบบ่อย (Common Mistakes)</div><p style="margin:0;">' + l.mistakes + '</p></div>' +
+          '<div class="step-card"><div class="step-kicker">9. แบบฝึกหัด (Practice)</div><p style="margin:0;">' + l.q + '</p><details class="expandable"><summary>เปิดดูเฉลยและวิธีคิด</summary><p style="margin:0.5rem 0 0;">' + l.a + '</p></details></div>' +
+          '<div class="math-box math-box--green" style="margin-bottom:0;"><div class="step-kicker" style="color:var(--green);">10. สรุปความเข้าใจ (Summary)</div><p style="margin:0;">' + l.sum + '</p></div>';
+
+        renderMath(box);
+        document.getElementById("toggleDoneBtn").addEventListener("click", function () {
+          let arr = getCompleted();
+          if (arr.indexOf(l.id) !== -1) { arr = arr.filter(function (x) { return x !== l.id; }); showToast("นำออกจากรายการเรียนจบแล้ว"); }
+          else { arr.push(l.id); showToast("บันทึกความคืบหน้าบทเรียน " + l.cat + " แล้ว"); }
+          setCompleted(arr);
+          renderLesson(l.id);
+        });
+      }
+
+      document.getElementById("lessonNavList").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-lesson-id]");
+        if (b) renderLesson(b.getAttribute("data-lesson-id"));
+      });
+
+      // Research Archive
+      const WORKS = [
+        { id:"P-02", title:"Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane", creator:"ป๋อ จิรายุ คุ้มสุวรรณวงค์", status:"Under Review", updated:"2026-12-10", eq:"p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0", summary:"จำแนกจำนวนรากจริงด้วย Discriminant Δ = -4A³ - 27B² ระบุ 6 จุดรากสามซ้ำ และพิสูจน์ Contractibility ของบริเวณ R₃ ใน RP² ผ่าน Affine Chart และ Homotopy" }
+      ];
+      function renderResearch() {
+        const q = (document.getElementById("researchSearch").value || "").trim().toLowerCase();
+        const st = document.getElementById("researchStatusFilter").value;
+        const list = WORKS.filter(function (w) {
+          return (st === "all" || w.status === st) && (!q || (w.id + " " + w.title + " " + w.summary).toLowerCase().indexOf(q) !== -1);
+        });
+        const box = document.getElementById("researchList");
+        if (!list.length) { box.innerHTML = '<div class="subcard" style="color:var(--text-muted);">ไม่พบผลงานที่ตรงกับเงื่อนไข</div>'; return; }
+        box.innerHTML = list.map(function (w) {
+          return '<article class="subcard"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;"><div style="display:flex; gap:0.45rem;"><span class="badge badge--gold en">' + w.id + '</span><span class="badge badge--purple en">' + w.status + '</span></div><span class="num" style="font-size:0.83rem; color:var(--text-muted);">Updated: ' + w.updated + '</span></div><h2 class="en" style="font-size:1.15rem; margin:0 0 0.35rem;">' + w.title + '</h2><div style="font-size:0.88rem; color:var(--gold); margin-bottom:0.55rem;">ผู้สร้าง: ' + w.creator + '</div><div class="math-box">$$' + w.eq + '$$</div><p style="color:var(--text-muted); font-size:0.92rem;">' + w.summary + '</p><a href="#p-02" class="btn btn--gold btn--sm" data-route="p-02">เปิดอ่านบทพิสูจน์ฉบับเต็ม &rarr;</a></article>';
+        }).join("");
+        renderMath(box);
+      }
+      document.getElementById("researchSearch").addEventListener("input", renderResearch);
+      document.getElementById("researchStatusFilter").addEventListener("change", renderResearch);
+
+      // Dictionary
+      const DICT = [
+        { term:"Polynomial", th:"พหุนาม", desc:"ผลรวมจำกัดของพจน์รูปค่าคงที่คูณตัวแปรยกกำลังจำนวนเต็มไม่ติดลบ", eq:"$$P(x) = a_n x^n + \\dots + a_0$$" },
+        { term:"Discriminant", th:"ดิสคริมิแนนต์", desc:"ฟังก์ชันของสัมประสิทธิ์พหุนามที่ใช้จำแนกธรรมชาติและจำนวนรากซ้ำ", eq:"$$\\Delta = -4A^3 - 27B^2$$" },
+        { term:"Homogeneous Polynomial", th:"พหุนามเอกพันธุ์", desc:"พหุนามที่ทุกพจน์มีดีกรีรวมเท่ากันคือ $k$ ทำให้ $F(\\lambda v) = \\lambda^k F(v)$", eq:"$$B(a,m) = a(a^2 - 3m^2)$$" },
+        { term:"Projective Plane", th:"ระนาบโปรเจกทีฟจริง ($\\mathbb{R}P^2$)", desc:"ปริภูมิของเส้นตรงทั้งหมดที่ผ่านจุดกำเนิดใน $\\mathbb{R}^3$", eq:"$$\\mathbb{R}P^2 = (\\mathbb{R}^3\\setminus\\{0\\})/\\sim$$" },
+        { term:"Real Root", th:"รากจริง", desc:"ค่าจำนวนจริง $r\\in\\mathbb{R}$ ที่แทนลงในพหุนามแล้วเท่ากับศูนย์", eq:"$$P(r)=0, \\quad r\\in\\mathbb{R}$$" },
+        { term:"Multiplicity", th:"ภาวะซ้ำของราก", desc:"จำนวนเต็มบวก $k$ สูงสุดที่ $(x-r)^k$ หารพหุนามลงตัว", eq:"$$P(x)=(x-r)^k Q(x),\\; Q(r)\\neq 0$$" },
+        { term:"Contractible Space", th:"ปริภูมิหดตัวได้", desc:"ปริภูมิเชิงทอพอโลยีที่หดตัวสู่จุดเดียวได้อย่างต่อเนื่องภายในตัวมันเอง", eq:"$$\\mathrm{id}_X \\simeq c_{x_0}$$" },
+        { term:"Star-shaped Region", th:"บริเวณรูปดาว", desc:"เซตที่มีจุดศูนย์กลาง $x_0$ ซึ่งส่วนของเส้นตรงจาก $x_0$ ไปทุกจุดอยู่ในเซต", eq:"$$(1-t)x_0 + tx \\in S \\;(\\forall t\\in[0,1])$$" },
+        { term:"Homotopy", th:"โฮโมโทปี", desc:"การเปลี่ยนรูปอย่างต่อเนื่องระหว่างฟังก์ชันต่อเนื่องผ่าน $s\\in[0,1]$", eq:"$$H: X\\times[0,1]\\to Y$$" },
+        { term:"Affine Coordinates", th:"พิกัดแอฟฟีน", desc:"พิกัดที่ได้จากการตรึงพิกัดเอกพันธุ์ที่ไม่เป็นศูนย์ตัวหนึ่งให้เท่ากับ $1$", eq:"$$x = \\frac{a}{c}, \\quad y = \\frac{m}{c} \\;(c\\neq 0)$$" }
+      ];
+      function renderDict() {
+        const q = (document.getElementById("dictSearch").value || "").trim().toLowerCase();
+        const items = DICT.filter(function (d) { return !q || (d.term + " " + d.th + " " + d.desc).toLowerCase().indexOf(q) !== -1; });
+        const grid = document.getElementById("dictionaryGrid");
+        if (!items.length) { grid.innerHTML = '<div class="subcard" style="color:var(--text-muted);">ไม่พบคำศัพท์ที่ค้นหา</div>'; return; }
+        grid.innerHTML = items.map(function (d) {
+          return '<article class="subcard"><div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem;"><h2 class="en" style="font-size:1.1rem; margin:0; color:var(--gold-bright);">' + d.term + '</h2><span style="font-size:0.86rem; color:var(--purple);">' + d.th + '</span></div><p style="font-size:0.91rem; color:var(--text-muted); margin:0.45rem 0 0.7rem;">' + d.desc + '</p><div class="math-box" style="margin:0;">' + d.eq + '</div></article>';
+        }).join("");
+        renderMath(grid);
+      }
+      document.getElementById("dictSearch").addEventListener("input", renderDict);
+
+      /* =====================================================
+         7. P-02 DUAL-SYNC VISUALIZER (AFFINE + CUBIC CURVE)
+      ===================================================== */
+      const affCanvas = document.getElementById("p2AffineCanvas");
+      const cubCanvas = document.getElementById("p2CubicCanvas");
+      const affCtx = affCanvas.getContext("2d");
+      const cubCtx = cubCanvas.getContext("2d");
+      const p2State = { x: 0.28, y: 0.22, s: 0, drag: false, anim: false, raf: null };
+      const P2_LIM = 1.25;
+
+      function drawP2Dual() {
+        const size = affCanvas.clientWidth || 320;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const px = Math.round(size * dpr);
+        if (affCanvas.width !== px || affCanvas.height !== px) { affCanvas.width = px; affCanvas.height = px; }
+        if (cubCanvas.width !== px || cubCanvas.height !== px) { cubCanvas.width = px; cubCanvas.height = px; }
+
+        // --- LEFT: AFFINE CHART ---
+        affCtx.save(); affCtx.scale(dpr, dpr);
+        const half = size / 2, sc = half / P2_LIM;
+        function toPx(wx, wy) { return { x: half + wx * sc, y: half - wy * sc }; }
+
+        affCtx.fillStyle = "#050812"; affCtx.fillRect(0, 0, size, size);
+        affCtx.strokeStyle = "rgba(155,170,208,0.16)"; affCtx.lineWidth = 1;
+        affCtx.beginPath(); affCtx.moveTo(0, half); affCtx.lineTo(size, half); affCtx.moveTo(half, 0); affCtx.lineTo(half, size); affCtx.stroke();
+
+        affCtx.strokeStyle = "rgba(139,124,255,0.32)"; affCtx.setLineDash([5, 5]);
+        affCtx.beginPath(); affCtx.arc(half, half, sc, 0, Math.PI * 2); affCtx.stroke(); affCtx.setLineDash([]);
+
+        affCtx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const th = (i / 360) * Math.PI * 2;
+          const c3 = Math.abs(Math.cos(3 * th));
+          const r = 1 / Math.sqrt(1 + 3 * Math.cbrt((c3 * c3) / 4));
+          const pt = toPx(r * Math.cos(th), r * Math.sin(th));
+          if (i === 0) affCtx.moveTo(pt.x, pt.y); else affCtx.lineTo(pt.x, pt.y);
+        }
+        affCtx.closePath();
+        affCtx.fillStyle = "rgba(61, 220, 132, 0.16)"; affCtx.fill();
+        affCtx.strokeStyle = "#3DDC84"; affCtx.lineWidth = 2; affCtx.stroke();
+
+        const cusps = [Math.PI/6, Math.PI/2, 5*Math.PI/6, 7*Math.PI/6, 3*Math.PI/2, 11*Math.PI/6];
+        affCtx.fillStyle = "#E8B64C";
+        cusps.forEach(function (ang) { const pt = toPx(Math.cos(ang), Math.sin(ang)); affCtx.beginPath(); affCtx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2); affCtx.fill(); });
+
+        const basePt = toPx(p2State.x, p2State.y);
+        const hx = (1 - p2State.s) * p2State.x, hy = (1 - p2State.s) * p2State.y;
+        const hPt = toPx(hx, hy);
+
+        affCtx.strokeStyle = "rgba(139,124,255,0.75)"; affCtx.lineWidth = 2;
+        affCtx.beginPath(); affCtx.moveTo(half, half); affCtx.lineTo(basePt.x, basePt.y); affCtx.stroke();
+
+        affCtx.fillStyle = computeF(p2State.x, p2State.y) < 1 ? "#3DDC84" : "#FF5C8A";
+        affCtx.beginPath(); affCtx.arc(basePt.x, basePt.y, 7, 0, Math.PI * 2); affCtx.fill();
+        affCtx.strokeStyle = "#070B18"; affCtx.lineWidth = 2; affCtx.stroke();
+
+        if (p2State.s > 0.005) {
+          affCtx.fillStyle = "#8B7CFF"; affCtx.beginPath(); affCtx.arc(hPt.x, hPt.y, 6, 0, Math.PI * 2); affCtx.fill();
+          affCtx.strokeStyle = "#FFFFFF"; affCtx.lineWidth = 1.6; affCtx.stroke();
+        }
+        affCtx.restore();
+
+        // --- RIGHT: LIVE CUBIC CURVE y = p^3 + Ap + B ---
+        const A = hx * hx + hy * hy - 1;
+        const B = hx * (hx * hx - 3 * hy * hy);
+        const res = solveDepressedCubic(A, B);
+
+        cubCtx.save(); cubCtx.scale(dpr, dpr);
+        cubCtx.fillStyle = "#050812"; cubCtx.fillRect(0, 0, size, size);
+        const pMax = 2.0, yMax = 2.0;
+        function cPx(p, y) { return { x: half + (p / pMax) * half, y: half - (y / yMax) * half }; }
+
+        // Grid
+        cubCtx.strokeStyle = "rgba(139,124,255,0.1)"; cubCtx.lineWidth = 1;
+        for (let g = -2; g <= 2; g += 0.5) {
+          const px1 = cPx(g, 0), py1 = cPx(0, g);
+          cubCtx.beginPath(); cubCtx.moveTo(px1.x, 0); cubCtx.lineTo(px1.x, size); cubCtx.stroke();
+          cubCtx.beginPath(); cubCtx.moveTo(0, py1.y); cubCtx.lineTo(size, py1.y); cubCtx.stroke();
+        }
+        cubCtx.strokeStyle = "rgba(238,242,255,0.34)"; cubCtx.lineWidth = 1.4;
+        cubCtx.beginPath(); cubCtx.moveTo(0, half); cubCtx.lineTo(size, half); cubCtx.moveTo(half, 0); cubCtx.lineTo(half, size); cubCtx.stroke();
+
+        // Curve
+        cubCtx.strokeStyle = "#8B7CFF"; cubCtx.lineWidth = 2.6; cubCtx.beginPath();
+        let st = false;
+        for (let i = 0; i <= 320; i++) {
+          const p = -pMax + (i / 320) * (2 * pMax);
+          const y = p * p * p + A * p + B;
+          if (Math.abs(y) > yMax * 3) { st = false; continue; }
+          const pt = cPx(p, y);
+          if (!st) { cubCtx.moveTo(pt.x, pt.y); st = true; } else cubCtx.lineTo(pt.x, pt.y);
+        }
+        cubCtx.stroke();
+
+        // Root dots
+        res.roots.forEach(function (r) {
+          const pt = cPx(r, 0);
+          cubCtx.fillStyle = "rgba(61,220,132,0.3)"; cubCtx.beginPath(); cubCtx.arc(pt.x, pt.y, 10, 0, Math.PI * 2); cubCtx.fill();
+          cubCtx.fillStyle = "#3DDC84"; cubCtx.beginPath(); cubCtx.arc(pt.x, pt.y, 5.2, 0, Math.PI * 2); cubCtx.fill();
+        });
+        cubCtx.restore();
+
+        // Readouts
+        document.getElementById("p2ValXY").textContent = "(" + hx.toFixed(2) + ", " + hy.toFixed(2) + ")";
+        document.getElementById("p2ValF").textContent = computeF(hx, hy).toFixed(3);
+        document.getElementById("p2ValDelta").textContent = (res.delta >= 0 ? "+" : "") + res.delta.toFixed(3);
+        document.getElementById("p2ValS").textContent = p2State.s.toFixed(2);
+        document.getElementById("p2RootsBadge").textContent = "p = " + res.roots.map(function (r) { return r.toFixed(2); }).join(", ");
+
+        const bdg = document.getElementById("p2StatusBadge");
+        bdg.className = "badge";
+        if (res.type === "three") { bdg.classList.add("badge--green"); bdg.textContent = "3 รากจริง (Δ > 0)"; }
+        else if (res.type === "double" || res.type === "triple") { bdg.classList.add("badge--gold"); bdg.textContent = "ขอบเขต Δ = 0"; }
+        else { bdg.classList.add("badge--pink"); bdg.textContent = "1 รากจริง (Δ < 0)"; }
+      }
+
+      function onP2Ptr(e) {
+        const r = affCanvas.getBoundingClientRect(), half = r.width / 2, sc = half / P2_LIM;
+        p2State.x = Math.max(-P2_LIM, Math.min(P2_LIM, (e.clientX - r.left - half) / sc));
+        p2State.y = Math.max(-P2_LIM, Math.min(P2_LIM, (half - (e.clientY - r.top)) / sc));
+        drawP2Dual();
+      }
+      affCanvas.addEventListener("pointerdown", function (e) { p2State.drag = true; affCanvas.setPointerCapture(e.pointerId); onP2Ptr(e); });
+      affCanvas.addEventListener("pointermove", function (e) { if (p2State.drag) onP2Ptr(e); });
+      affCanvas.addEventListener("pointerup", function (e) { p2State.drag = false; if (affCanvas.hasPointerCapture(e.pointerId)) affCanvas.releasePointerCapture(e.pointerId); });
+
+      const p2Slider = document.getElementById("p2HomotopySlider");
+      const p2AnimBtn = document.getElementById("p2AnimateBtn");
+      function stopP2Anim() { p2State.anim = false; if (p2State.raf) cancelAnimationFrame(p2State.raf); p2State.raf = null; p2AnimBtn.textContent = "จำลองการหดตัว"; }
+
+      p2Slider.addEventListener("input", function () { p2State.s = parseFloat(p2Slider.value) || 0; drawP2Dual(); });
+      p2AnimBtn.addEventListener("click", function () {
+        if (p2State.anim) { stopP2Anim(); return; }
+        if (reducedMotion) { p2State.s = p2State.s < 0.5 ? 1 : 0; p2Slider.value = String(p2State.s); drawP2Dual(); return; }
+        p2State.anim = true; p2AnimBtn.textContent = "หยุดจำลอง";
+        let start = null;
+        function step(ts) {
+          if (!p2State.anim) return;
+          if (!start) start = ts;
+          const t = Math.min(1, (ts - start) / 2200);
+          p2State.s = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          p2Slider.value = p2State.s.toFixed(2);
+          drawP2Dual();
+          if (t < 1) p2State.raf = requestAnimationFrame(step); else stopP2Anim();
+        }
+        p2State.raf = requestAnimationFrame(step);
+      });
+      document.getElementById("p2CuspBtn").addEventListener("click", function () {
+        stopP2Anim(); p2State.x = Math.sqrt(3) / 2; p2State.y = 0.5; p2State.s = 0; p2Slider.value = "0"; drawP2Dual();
+        showToast("ย้ายไปยังจุดรากสามซ้ำ [√3 : 1 : 2] (A = B = 0)");
+      });
+      document.getElementById("p2ResetBtn").addEventListener("click", function () { stopP2Anim(); p2State.x = 0.28; p2State.y = 0.22; p2State.s = 0; p2Slider.value = "0"; drawP2Dual(); });
+
+      document.getElementById("copyP2ProblemBtn").addEventListener("click", function () { copyText(document.getElementById("p2-problem-block").innerText, "คัดลอกโจทย์ P-02 แล้ว"); });
+      document.getElementById("copyP2FullBtn").addEventListener("click", function () { copyText(document.getElementById("p2-problem-block").innerText + "\n\n" + document.getElementById("p2-solution-block").innerText + "\n\nCreated & Developed by ป๋อ จิรายุ คุ้มสุวรรณวงค์", "คัดลอกบทพิสูจน์ทั้งหมดแล้ว"); });
+      document.getElementById("copyP2CitationBtn").addEventListener("click", function () { copyText("ป๋อ จิรายุ คุ้มสุวรรณวงค์ (2026). P-02 — Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane. POR JIRAYU — MATHEMATICAL PRINCIPLES. https://jiloo271.github.io/P2/#p-02", "คัดลอกคำอ้างอิงแล้ว"); });
+
+      /* =====================================================
+         8. PROOF LABORATORY (7 TOOLS)
+      ===================================================== */
+      document.querySelectorAll("[data-lab-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-lab-tab");
+          document.querySelectorAll("[data-lab-tab]").forEach(function (b) { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+          document.querySelectorAll(".lab-panel").forEach(function (p) { p.classList.toggle("is-active", p.id === "lab-" + tab); });
+          if (tab === "visualizer") requestAnimationFrame(drawPolyCanvas);
+        });
+      });
+
+      function runSolver() {
+        const c3 = parseFloat(document.getElementById("eqC3").value) || 0;
+        const c2 = parseFloat(document.getElementById("eqC2").value) || 0;
+        const c1 = parseFloat(document.getElementById("eqC1").value) || 0;
+        const c0 = parseFloat(document.getElementById("eqC0").value) || 0;
+        document.getElementById("vizC3").value = c3; document.getElementById("vizC2").value = c2;
+        document.getElementById("vizC1").value = c1; document.getElementById("vizC0").value = c0;
+        const o = solveGeneral(c3, c2, c1, c0);
+        document.getElementById("solverOutput").innerHTML =
+          '<div class="subcard"><h3 style="color:var(--gold); margin-bottom:0.55rem;">โครงสร้างและการจำแนกราก</h3>' +
+            '<div class="metric-row"><span style="color:var(--text-muted);">สมการ</span><span class="num">' + o.eqStr + '</span></div>' +
+            '<div class="metric-row"><span style="color:var(--text-muted);">ดีกรี</span><span class="num">' + o.degree + '</span></div>' +
+            '<div class="metric-row"><span style="color:var(--text-muted);">ความสมมาตร</span><span>' + o.symmetry + '</span></div>' +
+            '<div class="metric-row"><span style="color:var(--text-muted);">Discriminant</span><span class="num">' + (o.disc === null ? "N/A" : o.disc.toFixed(4)) + '</span></div>' +
+            '<div style="margin-top:0.75rem;"><span class="badge badge--green">' + o.cls + '</span></div>' +
+          '</div>' +
+          '<div class="subcard"><h3 style="color:var(--gold); margin-bottom:0.55rem;">ขั้นตอนการแก้สมการ</h3><ol style="margin:0; padding-left:1.2rem; font-size:0.91rem;">' + o.steps.map(function (s) { return '<li style="margin-bottom:0.35rem;">' + s + '</li>'; }).join("") + '</ol></div>';
+      }
+      document.getElementById("runSolverBtn").addEventListener("click", runSolver);
+      document.querySelectorAll("[data-preset]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const v = b.getAttribute("data-preset").split(",");
+          document.getElementById("eqC3").value = v[0]; document.getElementById("eqC2").value = v[1];
+          document.getElementById("eqC1").value = v[2]; document.getElementById("eqC0").value = v[3];
+          runSolver();
+        });
+      });
+
+      // Polynomial Visualizer with Interactive Crosshair
+      const polyCanvas = document.getElementById("polyCanvas");
+      const polyCtx = polyCanvas.getContext("2d");
+      let hoverX = null;
+
+      function drawPolyCanvas() {
+        const c3 = parseFloat(document.getElementById("vizC3").value) || 0;
+        const c2 = parseFloat(document.getElementById("vizC2").value) || 0;
+        const c1 = parseFloat(document.getElementById("vizC1").value) || 0;
+        const c0 = parseFloat(document.getElementById("vizC0").value) || 0;
+        const xMax = parseFloat(document.getElementById("vizRange").value) || 5;
+        const yMax = xMax * 1.4;
+        const w = polyCanvas.clientWidth || 640, h = Math.round(w * 9 / 16);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        polyCanvas.width = Math.round(w * dpr); polyCanvas.height = Math.round(h * dpr);
+
+        polyCtx.save(); polyCtx.scale(dpr, dpr);
+        polyCtx.fillStyle = "#050812"; polyCtx.fillRect(0, 0, w, h);
+        function toPx(x, y) { return { px: w / 2 + (x / xMax) * (w / 2), py: h / 2 - (y / yMax) * (h / 2) }; }
+
+        polyCtx.strokeStyle = "rgba(139,124,255,0.1)"; polyCtx.lineWidth = 1;
+        for (let gx = Math.ceil(-xMax); gx <= Math.floor(xMax); gx++) { const p = toPx(gx, 0); polyCtx.beginPath(); polyCtx.moveTo(p.px, 0); polyCtx.lineTo(p.px, h); polyCtx.stroke(); }
+        for (let gy = Math.ceil(-yMax); gy <= Math.floor(yMax); gy++) { const p = toPx(0, gy); polyCtx.beginPath(); polyCtx.moveTo(0, p.py); polyCtx.lineTo(w, p.py); polyCtx.stroke(); }
+
+        polyCtx.strokeStyle = "rgba(238,242,255,0.32)"; polyCtx.lineWidth = 1.4;
+        polyCtx.beginPath(); polyCtx.moveTo(0, h / 2); polyCtx.lineTo(w, h / 2); polyCtx.moveTo(w / 2, 0); polyCtx.lineTo(w / 2, h); polyCtx.stroke();
+
+        polyCtx.strokeStyle = "#8B7CFF"; polyCtx.lineWidth = 2.5; polyCtx.beginPath();
+        let st = false;
+        for (let i = 0; i <= 420; i++) {
+          const x = -xMax + (i / 420) * (2 * xMax);
+          const y = ((c3 * x + c2) * x + c1) * x + c0;
+          if (Math.abs(y) > yMax * 4) { st = false; continue; }
+          const pt = toPx(x, y);
+          if (!st) { polyCtx.moveTo(pt.px, pt.py); st = true; } else polyCtx.lineTo(pt.px, pt.py);
+        }
+        polyCtx.stroke();
+
+        const solved = solveGeneral(c3, c2, c1, c0);
+        polyCtx.fillStyle = "#3DDC84";
+        solved.roots.forEach(function (r) { if (Math.abs(r) <= xMax) { const p = toPx(r, 0); polyCtx.beginPath(); polyCtx.arc(p.px, p.py, 5.5, 0, Math.PI * 2); polyCtx.fill(); } });
+
+        const crit = solveGeneral(0, 3 * c3, 2 * c2, c1);
+        polyCtx.fillStyle = "#E8B64C";
+        crit.roots.forEach(function (cx) { const cy = ((c3 * cx + c2) * cx + c1) * cx + c0; if (Math.abs(cx) <= xMax && Math.abs(cy) <= yMax) { const p = toPx(cx, cy); polyCtx.beginPath(); polyCtx.arc(p.px, p.py, 5, 0, Math.PI * 2); polyCtx.fill(); } });
+
+        if (hoverX !== null) {
+          const hy = ((c3 * hoverX + c2) * hoverX + c1) * hoverX + c0;
+          const pt = toPx(hoverX, hy);
+          polyCtx.strokeStyle = "rgba(232,182,76,0.45)"; polyCtx.setLineDash([4, 4]);
+          polyCtx.beginPath(); polyCtx.moveTo(pt.px, 0); polyCtx.lineTo(pt.px, h); polyCtx.stroke(); polyCtx.setLineDash([]);
+          if (Math.abs(hy) <= yMax) { polyCtx.fillStyle = "#FFE39A"; polyCtx.beginPath(); polyCtx.arc(pt.px, pt.py, 5, 0, Math.PI * 2); polyCtx.fill(); }
+          document.getElementById("vizHoverReadout").textContent = "x = " + hoverX.toFixed(2) + "  |  f(x) = " + hy.toFixed(3);
+        }
+        polyCtx.restore();
+
+        document.getElementById("vizSummary").textContent =
+          "y = " + formatPoly(c3, c2, c1, c0).replace(" = 0", "") +
+          " | รากจริง: " + (solved.roots.length ? solved.roots.map(function (r) { return r.toFixed(3); }).join(", ") : "ไม่มี") +
+          " | จุดวิกฤต: " + (crit.roots.length ? crit.roots.map(function (r) { return r.toFixed(3); }).join(", ") : "ไม่มี");
+      }
+
+      polyCanvas.addEventListener("pointermove", function (e) {
+        const r = polyCanvas.getBoundingClientRect(), xMax = parseFloat(document.getElementById("vizRange").value) || 5;
+        hoverX = ((e.clientX - r.left) / r.width * 2 - 1) * xMax;
+        drawPolyCanvas();
+      });
+      polyCanvas.addEventListener("pointerleave", function () { hoverX = null; drawPolyCanvas(); });
+      ["vizC3", "vizC2", "vizC1", "vizC0", "vizRange"].forEach(function (id) { document.getElementById(id).addEventListener("input", drawPolyCanvas); });
+
+      // Discriminant Calculator + Gauge
+      const discMode = document.getElementById("discMode");
+      const discInputs = document.getElementById("discInputs");
+      function renderDiscInputs() {
+        const m = discMode.value;
+        discInputs.innerHTML = m === "p02"
+          ? '<div class="field"><label for="dA">a</label><input type="number" step="any" id="dA" class="input num" value="0.3"/></div><div class="field"><label for="dM">m</label><input type="number" step="any" id="dM" class="input num" value="0.2"/></div><div class="field"><label for="dC">c</label><input type="number" step="any" id="dC" class="input num" value="1"/></div>'
+          : m === "cubic"
+          ? '<div class="field"><label for="dA">a (x³)</label><input type="number" step="any" id="dA" class="input num" value="1"/></div><div class="field"><label for="dB">b (x²)</label><input type="number" step="any" id="dB" class="input num" value="0"/></div><div class="field"><label for="dC">c (x)</label><input type="number" step="any" id="dC" class="input num" value="-3"/></div><div class="field"><label for="dD">d</label><input type="number" step="any" id="dD" class="input num" value="1"/></div>'
+          : '<div class="field"><label for="dA">a (x²)</label><input type="number" step="any" id="dA" class="input num" value="1"/></div><div class="field"><label for="dB">b (x)</label><input type="number" step="any" id="dB" class="input num" value="-5"/></div><div class="field"><label for="dC">c</label><input type="number" step="any" id="dC" class="input num" value="6"/></div>';
+      }
+      function calcDisc() {
+        const m = discMode.value, eps = 1e-9, out = document.getElementById("discResult");
+        let delta = 0, msg = "", extra = "";
+        if (m === "p02") {
+          const a = parseFloat(document.getElementById("dA").value) || 0, mm = parseFloat(document.getElementById("dM").value) || 0, c = parseFloat(document.getElementById("dC").value) || 0;
+          if (Math.abs(a) < eps && Math.abs(mm) < eps && Math.abs(c) < eps) { out.innerHTML = '<div class="math-box math-box--pink">เงื่อนไข P-02 ต้องให้ (a, m, c) ≠ (0, 0, 0)</div>'; return; }
+          const A = a * a + mm * mm - c * c, B = a * (a * a - 3 * mm * mm);
+          delta = -4 * A * A * A - 27 * B * B;
+          extra = '<div class="num" style="font-size:0.88rem; color:var(--text-muted);">A = ' + A.toFixed(4) + ', B = ' + B.toFixed(4) + '</div>';
+          msg = (Math.abs(A) < eps && Math.abs(B) < eps) ? "รากจริง 1 ค่า (รากสามซ้ำ p = 0)" : delta > eps ? "รากจริงแตกต่างกัน 3 ค่า (ภายใน R₃)" : Math.abs(delta) <= eps ? "รากจริงแตกต่างกัน 2 ค่า (Δ = 0)" : "รากจริง 1 ค่า (ภายนอก R₃)";
+        } else if (m === "cubic") {
+          const a = parseFloat(document.getElementById("dA").value) || 0, b = parseFloat(document.getElementById("dB").value) || 0, c = parseFloat(document.getElementById("dC").value) || 0, d = parseFloat(document.getElementById("dD").value) || 0;
+          if (Math.abs(a) < eps) { out.innerHTML = '<div class="math-box math-box--pink">a ต้องไม่เท่ากับ 0</div>'; return; }
+          delta = 18 * a * b * c * d - 4 * b * b * b * d + b * b * c * c - 4 * a * c * c * c - 27 * a * a * d * d;
+          msg = delta > eps ? "รากจริงแตกต่างกัน 3 ค่า" : Math.abs(delta) <= eps ? "มีรากซ้ำอย่างน้อยหนึ่งคู่" : "รากจริง 1 ค่า และรากเชิงซ้อน 2 ค่า";
+        } else {
+          const a = parseFloat(document.getElementById("dA").value) || 0, b = parseFloat(document.getElementById("dB").value) || 0, c = parseFloat(document.getElementById("dC").value) || 0;
+          if (Math.abs(a) < eps) { out.innerHTML = '<div class="math-box math-box--pink">a ต้องไม่เท่ากับ 0</div>'; return; }
+          delta = b * b - 4 * a * c;
+          msg = delta > eps ? "รากจริงแตกต่างกัน 2 ค่า" : Math.abs(delta) <= eps ? "รากจริงซ้ำ 1 ค่า" : "ไม่มีรากจริงใน ℝ";
+        }
+        const pct = 50 + 46 * Math.tanh(delta / 10);
+        out.innerHTML = '<div class="math-box math-box--gold">' + extra +
+          '<div class="num" style="font-size:1.22rem; font-weight:800; color:var(--gold-bright);">Δ = ' + delta.toFixed(5) + '</div>' +
+          '<div class="gauge-track"><div class="gauge-thumb" style="left:' + pct.toFixed(1) + '%;"></div></div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);" class="en"><span>Δ &lt; 0</span><span>Δ = 0</span><span>Δ &gt; 0</span></div>' +
+          '<div style="margin-top:0.5rem;">ผลจำแนก: <strong>' + msg + '</strong></div></div>';
+      }
+      discMode.addEventListener("change", function () { renderDiscInputs(); calcDisc(); });
+      document.getElementById("calcDiscBtn").addEventListener("click", calcDisc);
+
+      // Proof Assistant & Counterexample Probe
+      const CHECKS = [
+        "ระบุโดเมนและเงื่อนไขตัวแปรทั้งหมดชัดเจน (เช่น ℝ, ≠ 0)",
+        "ตรวจสอบกรณีขอบเขต (Boundary / Degenerate Cases)",
+        "ทุกขั้นตอนอ้างอิงนิยามหรือทฤษฎีบทที่ตรวจเงื่อนไขครบแล้ว",
+        "ค้นหาตัวอย่างโต้แย้ง (Counterexample) แล้วไม่พบข้อขัดแย้ง",
+        "แยกส่วนที่พิสูจน์แล้วออกจากสมมติฐานและข้อจำกัดอย่างโปร่งใส"
+      ];
+      const chkBox = document.getElementById("proofChecklist");
+      chkBox.innerHTML = CHECKS.map(function (t) { return '<label style="display:flex; gap:0.55rem; cursor:pointer; font-size:0.9rem;"><input type="checkbox" class="proof-chk" style="margin-top:0.32rem; accent-color:var(--green); width:18px; height:18px;"/><span>' + t + '</span></label>'; }).join("");
+      function updateProofScore() {
+        const all = document.querySelectorAll(".proof-chk"); let ok = 0; all.forEach(function (c) { if (c.checked) ok++; });
+        const pct = Math.round(ok / all.length * 100);
+        document.getElementById("proofScoreBox").innerHTML = '<div class="num" style="font-weight:700; color:var(--gold-bright);">ความครบถ้วน: ' + ok + ' / ' + all.length + ' (' + pct + '%)</div><div style="font-size:0.86rem; color:var(--text-muted);">' + (ok === all.length ? "ผ่านเช็กลิสต์โครงสร้างเบื้องต้นครบทุกข้อ" : "ยังมีรายการที่ควรตรวจสอบเพิ่ม") + '</div>';
+      }
+      chkBox.addEventListener("change", updateProofScore); updateProofScore();
+
+      function isPrime(n) { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }
+      document.getElementById("runCounterexampleBtn").addEventListener("click", function () {
+        const c = document.getElementById("claimSelect").value, out = document.getElementById("counterexampleResult");
+        if (c === "prime_euler") {
+          for (let n = 0; n <= 100; n++) { const v = n * n + n + 41; if (!isPrime(v)) { out.innerHTML = '<div class="math-box math-box--pink"><strong>พบตัวอย่างโต้แย้ง!</strong> n = ' + n + ' ให้ค่า ' + v + ' = 41 × ' + (v / 41) + ' ไม่ใช่จำนวนเฉพาะ</div>'; return; } }
+        } else if (c === "square_gt") {
+          out.innerHTML = '<div class="math-box math-box--pink"><strong>พบตัวอย่างโต้แย้ง!</strong> ที่ x = 0.5 ได้ x² = 0.25 &lt; 0.5</div>';
+        } else if (c === "cubic_c_zero") {
+          let mx = -Infinity;
+          for (let a = -3; a <= 3; a += 0.5) for (let m = -3; m <= 3; m += 0.5) { if (a === 0 && m === 0) continue; const A = a * a + m * m, B = a * (a * a - 3 * m * m), d = -4 * A * A * A - 27 * B * B; if (d > mx) mx = d; }
+          out.innerHTML = '<div class="math-box math-box--green"><strong>ไม่พบตัวอย่างโต้แย้ง</strong> (Δ สูงสุด = ' + mx.toFixed(4) + ' &lt; 0) และยืนยันด้วยพีชคณิต A = a²+m² &gt; 0</div>';
+        } else {
+          let mn = Infinity; for (let x = 0.05; x <= 20; x += 0.05) { const v = x + 1 / x; if (v < mn) mn = v; }
+          out.innerHTML = '<div class="math-box math-box--green"><strong>ไม่พบตัวอย่างโต้แย้ง</strong> (ต่ำสุด = ' + mn.toFixed(4) + ' ที่ x = 1) ยืนยันด้วย (x-1)²/x ≥ 0</div>';
+        }
+      });
+
+      // Notebook & Proof Notes
+      const NOTE_KEY = "por_jirayu_math_notes_v1";
+      function loadNotes() { try { return JSON.parse(localStorage.getItem(NOTE_KEY) || "[]"); } catch (e) { return []; } }
+      function saveNotes(arr) { try { localStorage.setItem(NOTE_KEY, JSON.stringify(arr)); return true; } catch (e) { return false; } }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function renderNotes() {
+        const arr = loadNotes();
+        document.getElementById("noteCount").textContent = String(arr.length);
+        const box = document.getElementById("notesList");
+        if (!arr.length) { box.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">ยังไม่มีบันทึก ลองเพิ่มสมการหรือร่างบทพิสูจน์ด้านซ้าย</div>'; return; }
+        box.innerHTML = arr.map(function (n) {
+          return '<div class="note-item"><div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;"><strong>' + esc(n.title) + '</strong><button type="button" class="btn btn--sm" data-del-note="' + n.id + '">ลบ</button></div><div style="display:flex; gap:0.4rem; margin-bottom:0.4rem;"><span class="badge badge--purple en">' + esc(n.type) + '</span><span class="badge badge--gold en">' + esc(n.status) + '</span></div><p style="margin:0; font-size:0.9rem; color:var(--text-muted); white-space:pre-wrap;">' + esc(n.body) + '</p></div>';
+        }).join("");
+      }
+      document.getElementById("saveNoteBtn").addEventListener("click", function () {
+        const t = (document.getElementById("noteTitle").value || "").trim(), b = (document.getElementById("noteBody").value || "").trim();
+        if (!t || !b) { showToast("กรุณากรอกหัวข้อและเนื้อหา", true); return; }
+        const arr = loadNotes(); arr.unshift({ id: String(Date.now()), title: t, body: b, type: document.getElementById("noteType").value, status: document.getElementById("noteStatus").value });
+        if (saveNotes(arr)) { document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = ""; renderNotes(); showToast("บันทึกโน้ตแล้ว"); }
+        else showToast("เบราว์เซอร์ปิดกั้น localStorage", true);
+      });
+      document.getElementById("notesList").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-del-note]"); if (!b) return;
+        saveNotes(loadNotes().filter(function (n) { return n.id !== b.getAttribute("data-del-note"); })); renderNotes(); showToast("ลบบันทึกแล้ว");
+      });
+      document.getElementById("exportNotesBtn").addEventListener("click", function () {
+        const arr = loadNotes(); if (!arr.length) { showToast("ยังไม่มีบันทึกสำหรับส่งออก", true); return; }
+        const md = "# POR JIRAYU — Mathematical Notebook\n\n" + arr.map(function (n) { return "## " + n.title + "\n- Type: " + n.type + "\n- Status: " + n.status + "\n\n" + n.body + "\n"; }).join("\n---\n\n");
+        const u = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+        const a = document.createElement("a"); a.href = u; a.download = "por-jirayu-math-notebook.md";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+        showToast("ส่งออกไฟล์ .md เรียบร้อยแล้ว");
+      });
+
+      /* =====================================================
+         9. BOOTSTRAP
+      ===================================================== */
+      renderLesson(LESSONS[0].id);
+      renderResearch();
+      renderDict();
+      runSolver();
+      renderDiscInputs();
+      calcDisc();
+      renderNotes();
+
+      window.addEventListener("resize", function () { requestAnimationFrame(function () { drawP2Dual(); drawPolyCanvas(); }); });
+      window.addEventListener("load", function () {
+        renderMath(document.body);
+        navigate((location.hash || "#home").replace("#", ""), false);
+        drawHeroFrame();
+        drawP2Dual();
+        drawPolyCanvas();
+      });
+    })();
+  </script>
 </body>
-</html>
+  </html>
