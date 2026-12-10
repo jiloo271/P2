@@ -197,4 +197,4 @@ Canonical Website
 
 Replace this placeholder with the actual published P-02 URL:
 
-"https://jiloo271.github.io/p2/"
+"https://jiloo271.github.io/P2/"
