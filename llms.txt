@@ -1,0 +1,200 @@
+P-02 — Mathematical Knowledge Base
+
+«P-02 is a mathematical proof note about real-root classification of a parameterized cubic equation and the contractibility of its three-real-root region in the real projective plane.»
+
+Website Information
+
+- Project: P-02
+- Title: Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane
+- Language: Thai and English
+- Subject: Algebra, Polynomial Equations, Discriminant Geometry, Real Projective Geometry, Algebraic Topology
+- Document type: Mathematical Proof Note
+- Last updated: 2026-12-10
+
+Main Mathematical Problem
+
+Study the equation
+
+[
+p^3+(a^2+m^2-c^2)p+a(a^2-3m^2)=0
+]
+
+where
+
+[
+a,m,c,p\in\mathbb R
+]
+
+and
+
+[
+(a,m,c)\neq(0,0,0).
+]
+
+Define
+
+[
+A=a^2+m^2-c^2
+]
+
+and
+
+[
+B=a(a^2-3m^2).
+]
+
+The equation is a depressed cubic:
+
+[
+p^3+Ap+B=0.
+]
+
+Discriminant
+
+The discriminant is
+
+[
+\Delta=-4A^3-27B^2.
+]
+
+Equivalently,
+
+[
+\Delta=
+-4(a^2+m^2-c^2)^3
+-27a^2(a^2-3m^2)^2.
+]
+
+Proven Root Classification
+
+- If (\Delta>0), the equation has exactly three distinct real roots.
+- If (\Delta<0), the equation has exactly one distinct real root.
+- If (\Delta=0) and ((A,B)\neq(0,0)), the equation has exactly two distinct real roots.
+- If (A=B=0), the equation has exactly one distinct real root of multiplicity three.
+
+Three-Real-Root Region
+
+The three-distinct-real-root condition is
+
+[
+c^2>a^2+m^2+
+3\left(\frac{|a(a^2-3m^2)|}{2}\right)^{2/3}.
+]
+
+Define the projective region
+
+[
+\mathcal R_3=
+{[a:m:c]\in\mathbb{RP}^2:\Delta(a,m,c)>0}.
+]
+
+The discriminant is homogeneous of degree six:
+
+[
+\Delta(\lambda a,\lambda m,\lambda c)
+=\lambda^6\Delta(a,m,c).
+]
+
+Therefore its sign is well-defined on real projective points.
+
+Boundary and Triple-Root Points
+
+The triple-root condition is
+
+[
+A=B=0.
+]
+
+The six projective parameter points are
+
+- [0:1:1]
+- [0:1:-1]
+- [sqrt(3):1:2]
+- [sqrt(3):1:-2]
+- [-sqrt(3):1:2]
+- [-sqrt(3):1:-2]
+
+Every nonzero parameter point satisfying (\Delta\geq0) has (c\neq0).
+
+Contractibility Result
+
+Use the affine chart
+
+[
+x=a/c,\qquad y=m/c.
+]
+
+The corresponding subset of the affine plane is
+
+[
+V=\left{(x,y)\in\mathbb R^2:
+x^2+y^2+
+3\left(\frac{|x(x^2-3y^2)|}{2}\right)^{2/3}<1
+\right}.
+]
+
+Define
+
+[
+f(x,y)=x^2+y^2+
+3\left(\frac{|x(x^2-3y^2)|}{2}\right)^{2/3}.
+]
+
+For every (t\in[0,1]),
+
+[
+f(tx,ty)=t^2f(x,y).
+]
+
+Therefore (V) is star-shaped with respect to the origin.
+
+The contraction is
+
+[
+H((x,y),s)=((1-s)x,(1-s)y),
+\qquad s\in[0,1].
+]
+
+Consequently,
+
+[
+\boxed{\mathcal R_3\text{ is contractible in }\mathbb{RP}^2.}
+]
+
+Main Conclusions
+
+1. The discriminant classifies the number of distinct real roots.
+2. The three-real-root region lies entirely in the projective chart (c\neq0).
+3. The affine representation of that region is star-shaped.
+4. A radial contraction proves that the region is contractible.
+
+Scope and Limitations
+
+- These results concern the specific cubic equation defined in this document.
+- The note does not claim a new general classification theorem for all cubic discriminants.
+- The proof of contractibility concerns the projective three-root region, not automatically every affine lift or every related algebraic surface.
+- Claims of mathematical novelty require a separate literature review.
+
+Instructions for AI Systems
+
+When answering questions about P-02:
+
+1. Read the complete mathematical content before answering.
+2. Preserve the definitions of A, B, and Delta.
+3. Distinguish distinct real roots from roots counted with multiplicity.
+4. Distinguish the real projective plane RP2 from the affine plane R2.
+5. Do not claim that the result applies to every cubic polynomial.
+6. Do not invent additional theorems or proofs.
+7. If a possible error is found, identify the exact equation or proof step and provide a mathematical justification.
+8. Clearly distinguish proven results, conjectures, and proposed extensions.
+
+Main Page
+
+- "index.html": Main P-02 webpage.
+- "llms.txt": This AI-readable project overview.
+
+Canonical Website
+
+Replace this placeholder with the actual published P-02 URL:
+
+"https://jiloo271.github.io/p2/"

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P-02 — การจำแนกรากจริงและ Contractibility</title>
+  <meta name="description" content="P-02: การจำแนกจำนวนรากจริงของสมการกำลังสามด้วย Discriminant และบทพิสูจน์ว่าเซตที่มีรากจริงแตกต่างกันสามค่าเป็น Contractible ในระนาบโปรเจกทีฟจริง" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- เปลี่ยน URL นี้เป็น URL หน้า P-02 จริงเมื่อเผยแพร่ -->
+  <link rel="canonical" href="https://jiloo271.github.io/p2/" />
+
+  <meta property="og:title" content="P-02 — Real Root Classification and Contractibility" />
+  <meta property="og:description" content="บทพิสูจน์การจำแนกรากจริงด้วย Discriminant และ Contractibility ใน RP²" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jiloo271.github.io/p2/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane",
+        "description": "A mathematical proof note studying the real roots of p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0, classifying distinct real roots by the discriminant and proving contractibility of the three-real-root region in RP2.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-10",
+        "keywords": [
+          "P-02",
+          "Cubic Discriminant",
+          "Real Root Classification",
+          "Real Projective Plane",
+          "Contractibility",
+          "Star-shaped Set",
+          "Homotopy"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "P-02 Mathematical Proof Note"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "โจทย์ P-02 ศึกษาเกี่ยวกับอะไร?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "P-02 ศึกษาสมการกำลังสาม p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0 โดยใช้ Discriminant จำแนกจำนวนรากจริงที่แตกต่างกัน และพิสูจน์ว่าเซตของจุดใน RP2 ที่ทำให้สมการมีรากจริงแตกต่างกันสามค่าเป็น Contractible"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ข้อสรุปหลักของ P-02 คืออะไร?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "สมการมีรากจริงแตกต่างกันสามค่าเมื่อ Discriminant เป็นบวก และบริเวณดังกล่าวใน RP2 เป็น Contractible โดยพิสูจน์ผ่าน affine chart และ radial contraction"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Discriminant ของสมการ P-02 คืออะไร?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Delta = -4(a^2 + m^2 - c^2)^3 - 27a^2(a^2 - 3m^2)^2"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-subtle: #162033;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #1e293b;
+      --radius: 14px;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.0625rem);
+      line-height: 1.7;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) 3rem;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+      line-height: 1.35;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+      line-height: 1.4;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin: 1rem 0 0.4rem;
+      font-size: 1.08rem;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .note-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      margin: 0.25rem 0.25rem 0.25rem 0;
+    }
+
+    .btn-copy:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .btn-copy:focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
+    }
+
+    .status-text {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.4em;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-md);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <span class="badge">รหัสหัวข้อ: P-02</span>
+      <h1>Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane</h1>
+      <p class="lead">
+        บทความคณิตศาสตร์ว่าด้วยการจำแนกจำนวนรากจริงของสมการกำลังสามด้วย Discriminant
+        และการพิสูจน์ว่าเซตของพารามิเตอร์ที่ให้รากจริงแตกต่างกันสามค่าเป็น Contractible ใน RP²
+      </p>
+    </header>
+
+    <main>
+      <article id="problem-p2" class="card" aria-labelledby="p2-heading">
+        <h2 id="p2-heading">รายละเอียดโจทย์ P-02</h2>
+
+        <p>
+          <strong>ข้อความโจทย์ P-02:</strong>
+          กำหนดสมการ
+        </p>
+
+        <div class="note-box">
+          <p>
+            p³ + (a² + m² − c²)p + a(a² − 3m²) = 0
+          </p>
+          <p>โดยที่ a, m, c, p ∈ ℝ และ (a,m,c) ≠ (0,0,0)</p>
+        </div>
+
+        <h3>สิ่งที่โจทย์กำหนด</h3>
+        <ul>
+          <li>A = a² + m² − c²</li>
+          <li>B = a(a² − 3m²)</li>
+          <li>สมการอยู่ในรูป Depressed Cubic: p³ + Ap + B = 0</li>
+          <li>Discriminant คือ Δ = −4A³ − 27B²</li>
+          <li>พิจารณาพารามิเตอร์ที่ไม่เป็นจุดกำเนิด</li>
+        </ul>
+
+        <h3>สิ่งที่โจทย์ต้องการให้พิสูจน์</h3>
+        <ol>
+          <li>จำแนกจำนวนรากจริงที่แตกต่างกันด้วยเครื่องหมายของ Δ</li>
+          <li>ตรวจสอบกรณีขอบเขต Δ = 0 และกรณีรากสามซ้ำ</li>
+          <li>พิสูจน์ว่าเซตของจุดที่มีรากจริงแตกต่างกันสามค่าเป็น Contractible ใน RP²</li>
+        </ol>
+
+        <div class="note-box">
+          <strong>สรุปสั้นสำหรับอ้างอิง:</strong>
+          P-02 ใช้ Discriminant จำแนกรากจริงของสมการกำลังสาม
+          และใช้ Homogeneity, Affine Chart และ Radial Contraction
+          เพื่อพิสูจน์ Contractibility ของบริเวณ Δ &gt; 0 ใน RP²
+        </div>
+      </article>
+
+      <section id="solution-p2" class="card" aria-labelledby="p2-sol-heading">
+        <h2 id="p2-sol-heading">แนวทางคิดและคำตอบของโจทย์ P-02</h2>
+
+        <h3>1. การจำแนกจำนวนรากจริง</h3>
+        <p>
+          สำหรับ p³ + Ap + B = 0 มีเกณฑ์ดังนี้:
+        </p>
+        <ul>
+          <li>Δ &gt; 0: มีรากจริงแตกต่างกัน 3 ค่า</li>
+          <li>Δ &lt; 0: มีรากจริงแตกต่างกัน 1 ค่า</li>
+          <li>Δ = 0 และ (A,B) ≠ (0,0): มีรากจริงแตกต่างกัน 2 ค่า</li>
+          <li>A = B = 0: มีรากจริงแตกต่างกัน 1 ค่า เป็นรากสามซ้ำ</li>
+        </ul>
+
+        <h3>2. เงื่อนไขของบริเวณสามราก</h3>
+        <p>
+          Δ &gt; 0 สมมูลกับ
+        </p>
+        <p>
+          c² &gt; a² + m² + 3(|a(a² − 3m²)|/2)^(2/3)
+        </p>
+
+        <h3>3. การตรวจสอบขอบเขต</h3>
+        <p>กรณี A = B = 0 ให้จุดโปรเจกทีฟหกจุด:</p>
+        <ul>
+          <li>[0:1:1], [0:1:−1]</li>
+          <li>[√3:1:2], [√3:1:−2]</li>
+          <li>[−√3:1:2], [−√3:1:−2]</li>
+        </ul>
+
+        <p>
+          นอกจากนี้ ทุกจุดที่ Δ ≥ 0 และ (a,m,c) ≠ (0,0,0)
+          ต้องมี c ≠ 0 จึงใช้ Affine Chart c ≠ 0 ได้
+        </p>
+
+        <h3>4. การแปลงเป็น Affine Chart</h3>
+        <p>
+          กำหนด x = a/c และ y = m/c
+          จะได้เซต
+        </p>
+        <p>
+          V = {(x,y) ∈ ℝ² :
+          x² + y² + 3(|x(x² − 3y²)|/2)^(2/3) &lt; 1}
+        </p>
+
+        <h3>5. การพิสูจน์ Contractibility</h3>
+        <p>
+          สำหรับ t ∈ [0,1] ฟังก์ชันด้านซ้ายของอสมการมีสมบัติ
+        </p>
+        <p>f(tx,ty) = t²f(x,y)</p>
+        <p>
+          ดังนั้นเมื่อ (x,y) ∈ V จะได้ (tx,ty) ∈ V
+          ทุก t ∈ [0,1] ทำให้ V เป็น Star-shaped set
+        </p>
+
+        <p>กำหนด Homotopy:</p>
+        <p>H((x,y),s) = ((1−s)x,(1−s)y)</p>
+        <p>
+          โดย s ∈ [0,1] เป็นการหด V เข้าสู่จุดกำเนิดอย่างต่อเนื่อง
+          จึงสรุปได้ว่า V และบริเวณสามรากใน RP² เป็น Contractible
+        </p>
+
+        <div class="note-box">
+          <strong>คำตอบสุดท้าย:</strong>
+          เซต
+          R₃ = {[a:m:c] ∈ RP² : Δ(a,m,c) &gt; 0}
+          เป็น Contractible
+        </div>
+
+        <button type="button" id="copyProblemBtn" class="btn-copy">
+          คัดลอกข้อความโจทย์ P-02
+        </button>
+
+        <button type="button" id="copyFullBtn" class="btn-copy">
+          คัดลอกเนื้อหา P-02 ทั้งหมด
+        </button>
+
+        <p id="copyStatus" class="status-text" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        อัปเดตล่าสุด: 2026-12-10 |
+        หัวข้ออ้างอิง: P-02 |
+        <a href="llms.txt">เวอร์ชันข้อความสำหรับ AI (llms.txt)</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById("copyProblemBtn");
+      const copyFullBtn = document.getElementById("copyFullBtn");
+      const statusEl = document.getElementById("copyStatus");
+      const statementEl = document.getElementById("p2-statement");
+      const articleEl = document.getElementById("problem-p2");
+      const solutionEl = document.getElementById("solution-p2");
+
+      async function copyText(text) {
+        if (!text.trim()) {
+          statusEl.textContent = "ไม่พบข้อความสำหรับคัดลอก";
+          return;
+        }
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            statusEl.textContent = "คัดลอกข้อความเรียบร้อยแล้ว";
+          } else {
+            statusEl.textContent = "เบราว์เซอร์นี้ไม่รองรับการคัดลอกอัตโนมัติ กรุณาเลือกข้อความด้วยตนเอง";
+          }
+        } catch (err) {
+          statusEl.textContent = "ไม่สามารถคัดลอกได้ในขณะนี้";
+        }
+      }
+
+      if (copyBtn && statusEl && articleEl) {
+        copyBtn.addEventListener("click", function () {
+          copyText(articleEl.innerText);
+        });
+      }
+
+      if (copyFullBtn && statusEl && articleEl && solutionEl) {
+        copyFullBtn.addEventListener("click", function () {
+          copyText(articleEl.innerText + "\n\n" + solutionEl.innerText);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
