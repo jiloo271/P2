@@ -4,23 +4,24 @@
   <meta name="google-site-verification" content="xOh1jPVa9JNxb3aWqnyrvSLd3bA0jB2YkpdQvmjD0aA" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P-02 — การจำแนกรากจริงและ Contractibility</title>
-  <meta name="description" content="P-02: การจำแนกจำนวนรากจริงของสมการกำลังสามด้วย Discriminant และบทพิสูจน์ว่าเซตที่มีรากจริงแตกต่างกันสามค่าเป็น Contractible ในระนาบโปรเจกทีฟจริง" />
+  <title>P-02 — การจำแนกรากจริงและ Contractibility | ป๋อ จิรายุ</title>
+  <meta name="description" content="P-02: การจำแนกจำนวนรากจริงของสมการกำลังสามด้วย Discriminant และบทพิสูจน์ว่าเซตที่มีรากจริงแตกต่างกันสามค่าเป็น Contractible ในระนาบโปรเจกทีฟจริง โดย ป๋อ จิรายุ" />
+  <meta name="author" content="ป๋อ จิรายุ" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#070B18" />
 
   <!-- ตรวจสอบตัวพิมพ์ใหญ่-เล็กให้ตรงกับชื่อ Repository บน GitHub Pages -->
   <link rel="canonical" href="https://jiloo271.github.io/P2/" />
 
-  <meta property="og:title" content="P-02 — Real Root Classification and Contractibility" />
-  <meta property="og:description" content="บทพิสูจน์การจำแนกรากจริงด้วย Discriminant และ Contractibility ใน RP² พร้อมแบบจำลอง Affine Chart แบบโต้ตอบ" />
+  <meta property="og:title" content="P-02 — Real Root Classification and Contractibility | ป๋อ จิรายุ" />
+  <meta property="og:description" content="บทพิสูจน์การจำแนกรากจริงด้วย Discriminant และ Contractibility ใน RP² พร้อมแบบจำลอง Affine Chart แบบโต้ตอบ โดย ป๋อ จิรายุ" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jiloo271.github.io/P2/" />
   <meta property="og:locale" content="th_TH" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -39,6 +40,8 @@
         "dateModified": "2026-12-10",
         "keywords": [
           "P-02",
+          "ป๋อ จิรายุ",
+          "Inventor Lab",
           "Cubic Discriminant",
           "Real Root Classification",
           "Real Projective Plane",
@@ -47,8 +50,15 @@
           "Homotopy"
         ],
         "author": {
+          "@type": "Person",
+          "name": "ป๋อ จิรายุ",
+          "alternateName": "Por Chirayu",
+          "url": "https://jiloo271.github.io/inventor-lab/"
+        },
+        "publisher": {
           "@type": "Organization",
-          "name": "P-02 Mathematical Proof Note"
+          "name": "Inventor Lab",
+          "url": "https://jiloo271.github.io/inventor-lab/"
         }
       },
       {
@@ -90,6 +100,7 @@
       --bg-card: #0C1124;
       --bg-elevated: #111833;
       --gold: #E8B64C;
+      --gold-bright: #FFE194;
       --green: #3DDC84;
       --purple: #8B7CFF;
       --pink: #FF5C8A;
@@ -153,7 +164,7 @@
       top: 1rem;
     }
 
-    /* Reading Progress Bar (Zero Layout Thrashing) */
+    /* Reading Progress Bar */
     .progress-track {
       position: fixed;
       top: 0;
@@ -210,12 +221,25 @@
       color: var(--gold);
       font-size: 0.85rem;
       font-weight: 500;
+      text-decoration: none;
     }
 
     .badge--purple {
       background: rgba(139, 124, 255, 0.14);
       border-color: rgba(139, 124, 255, 0.32);
       color: var(--purple);
+    }
+
+    .badge--author {
+      background: linear-gradient(135deg, rgba(232, 182, 76, 0.18), rgba(139, 124, 255, 0.18));
+      border-color: rgba(232, 182, 76, 0.48);
+      color: var(--gold-bright);
+      transition: transform 220ms var(--ease-out), border-color 220ms ease;
+    }
+
+    .badge--author:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-bright);
     }
 
     h1 {
@@ -520,6 +544,7 @@
       font-family: var(--font-thai);
       font-size: 0.94rem;
       font-weight: 500;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
     }
@@ -542,6 +567,19 @@
     .btn--primary {
       background: linear-gradient(135deg, rgba(139, 124, 255, 0.28), rgba(232, 182, 76, 0.22));
       border-color: rgba(232, 182, 76, 0.45);
+    }
+
+    .btn--gold {
+      background: linear-gradient(135deg, #E8B64C, #F6D379);
+      border-color: #FFE194;
+      color: #070B18;
+      font-weight: 600;
+    }
+
+    .btn--gold:hover {
+      background: linear-gradient(135deg, #F6D379, #FFE194);
+      border-color: #FFFFFF;
+      color: #070B18;
     }
 
     .btn--success {
@@ -576,6 +614,254 @@
       font-size: 0.92rem;
       color: var(--gold);
       margin: 0;
+    }
+
+    /* ==========================================
+       GRAND SIGNATURE CREDIT SHOWCASE
+    ========================================== */
+    .credit-frame {
+      position: relative;
+      border-radius: var(--radius-card);
+      padding: 2px;
+      margin-bottom: 1.75rem;
+      overflow: hidden;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.62),
+        0 0 42px rgba(232, 182, 76, 0.12);
+    }
+
+    /* Animated Metallic Border Layer (GPU transform only) */
+    .credit-frame::before {
+      content: "";
+      position: absolute;
+      inset: -65%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(139, 124, 255, 0.85) 55deg,
+        rgba(232, 182, 76, 1) 120deg,
+        rgba(255, 225, 148, 0.95) 155deg,
+        rgba(61, 220, 132, 0.65) 210deg,
+        transparent 275deg,
+        rgba(255, 92, 138, 0.6) 330deg,
+        transparent 360deg
+      );
+      animation: orbitGlow 11s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes orbitGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .credit-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: calc(var(--radius-card) - 2px);
+      padding: clamp(1.5rem, 4.5vw, 2.6rem);
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(232, 182, 76, 0.16), transparent 48%),
+        radial-gradient(circle at 85% 90%, rgba(139, 124, 255, 0.16), transparent 52%),
+        linear-gradient(155deg, #0E152E 0%, #090E20 55%, #0C1124 100%);
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Watermark */
+    .credit-watermark {
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 220px;
+      height: 220px;
+      opacity: 0.08;
+      pointer-events: none;
+      color: var(--gold);
+    }
+
+    .credit-top-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 680px) {
+      .credit-top-row {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        gap: 1.75rem;
+      }
+    }
+
+    .credit-emblem {
+      position: relative;
+      flex-shrink: 0;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(232, 182, 76, 0.24), rgba(12, 17, 36, 0.95) 70%);
+      border: 1px solid rgba(232, 182, 76, 0.52);
+      box-shadow:
+        0 0 28px rgba(232, 182, 76, 0.22),
+        inset 0 0 18px rgba(139, 124, 255, 0.2);
+    }
+
+    .credit-emblem-ring {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      animation: orbitGlow 28s linear infinite reverse;
+      will-change: transform;
+    }
+
+    .credit-monogram {
+      font-family: var(--font-latin);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #FFF3CC 0%, #E8B64C 55%, #C8922A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .credit-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: rgba(232, 182, 76, 0.14);
+      border: 1px solid rgba(232, 182, 76, 0.42);
+      color: var(--gold-bright);
+      font-family: var(--font-latin);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .credit-name {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      background: linear-gradient(
+        105deg,
+        #E8B64C 0%,
+        #FFF2C6 30%,
+        #E8B64C 55%,
+        #C7B8FF 82%,
+        #FFE194 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6.5s ease-in-out infinite;
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .credit-subtitle {
+      margin: 0.35rem 0 0.75rem;
+      font-family: var(--font-latin);
+      font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .credit-manifesto {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 56ch;
+    }
+
+    .credit-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0 1.35rem;
+    }
+
+    .pillar-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: rgba(17, 24, 51, 0.76);
+      border: 1px solid rgba(139, 124, 255, 0.22);
+      border-radius: 14px;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(232, 182, 76, 0.14);
+      color: var(--gold);
+    }
+
+    .pillar-icon--purple {
+      background: rgba(139, 124, 255, 0.16);
+      color: var(--purple);
+    }
+
+    .pillar-icon--green {
+      background: rgba(61, 220, 132, 0.14);
+      color: var(--green);
+    }
+
+    .pillar-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .pillar-value {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .credit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(232, 182, 76, 0.18);
+    }
+
+    .credit-stamp {
+      font-family: var(--font-latin);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .credit-stamp strong {
+      color: var(--gold);
     }
 
     /* Footer */
@@ -677,6 +963,12 @@
           รหัสหัวข้อ: P-02
         </span>
         <span class="badge badge--purple num">RP² Topology &amp; Algebra</span>
+        <a href="#credit-por" class="badge badge--author">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+          โดย ป๋อ จิรายุ
+        </a>
       </div>
 
       <h1>Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane</h1>
@@ -704,6 +996,12 @@
             <polyline points="20 6 9 17 4 12"/>
           </svg>
           บทพิสูจน์และคำตอบ
+        </a>
+        <a href="#credit-por" class="nav-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+          เครดิตผู้สร้างสรรค์
         </a>
       </nav>
     </header>
@@ -781,7 +1079,7 @@
               </div>
               <div class="metric-row">
                 <span class="metric-label">พิกัด (x, y)</span>
-                <span id="valXY" class="metric-val">(0.20, 0.15)</span>
+                <span id="valXY" class="metric-val">(0.28, 0.22)</span>
               </div>
               <div class="metric-row">
                 <span class="metric-label">ค่า f(x, y)</span>
@@ -919,10 +1217,124 @@
 
         <p id="copyStatus" class="sr-only" role="status" aria-live="polite"></p>
       </section>
+
+      <!-- GRAND SIGNATURE CREDIT SHOWCASE -->
+      <section id="credit-por" class="credit-frame" aria-labelledby="credit-heading">
+        <div id="creditSpotlight" class="credit-inner">
+          <!-- Six-fold Geometric Crest Watermark echoing P-02 Symmetry -->
+          <svg class="credit-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"/>
+            <polygon points="100,14 174,57 174,143 100,186 26,143 26,57"/>
+            <polygon points="100,32 159,66 159,134 100,168 41,134 41,66" opacity="0.7"/>
+            <line x1="100" y1="14" x2="100" y2="186"/>
+            <line x1="26" y1="57" x2="174" y2="143"/>
+            <line x1="174" y1="57" x2="26" y2="143"/>
+          </svg>
+
+          <div class="credit-top-row">
+            <div class="credit-emblem" aria-hidden="true">
+              <svg class="credit-emblem-ring" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="46" stroke="url(#goldRingGrad)" stroke-width="1.5" stroke-dasharray="10 6"/>
+                <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="rgba(139,124,255,0.45)" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="goldRingGrad" x1="0" y1="0" x2="100" y2="100">
+                    <stop offset="0%" stop-color="#FFE194"/>
+                    <stop offset="50%" stop-color="#E8B64C"/>
+                    <stop offset="100%" stop-color="#8B7CFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="credit-monogram">PJ</span>
+            </div>
+
+            <div>
+              <span class="credit-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+                Author &amp; Architectural Credit
+              </span>
+
+              <h2 id="credit-heading" class="credit-name">ป๋อ จิรายุ</h2>
+              <p class="credit-subtitle">POR CHIRAYU &bull; FOUNDER OF INVENTOR LAB</p>
+
+              <p class="credit-manifesto">
+                ผู้เรียบเรียงบทพิสูจน์เชิงพีชคณิต-ทอพอโลยี และพัฒนาแบบจำลองคณิตศาสตร์เชิงโต้ตอบ
+                ภายใต้แนวคิดการเรียนรู้เทคโนโลยี นวัตกรรม และการลงมือสร้างจริง
+              </p>
+            </div>
+          </div>
+
+          <div class="credit-pillars">
+            <div class="pillar-chip">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+              </span>
+              <div>
+                <span class="pillar-label">บทพิสูจน์และเนื้อหา</span>
+                <span class="pillar-value">P-02 Research Note</span>
+              </div>
+            </div>
+
+            <div class="pillar-chip">
+              <span class="pillar-icon pillar-icon--purple" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <div>
+                <span class="pillar-label">วิศวกรรมและแบบจำลอง</span>
+                <span class="pillar-value">Zero-Dependency Canvas</span>
+              </div>
+            </div>
+
+            <div class="pillar-chip">
+              <span class="pillar-icon pillar-icon--green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+              <div>
+                <span class="pillar-label">สำนักพัฒนา</span>
+                <span class="pillar-value">Inventor Lab Edition</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="credit-actions">
+            <div class="credit-stamp">
+              &copy; <span class="num">2026</span> <strong>ป๋อ จิรายุ</strong> &mdash; All Mathematical &amp; Interactive Craft Preserved
+            </div>
+
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" id="copyCitationBtn" class="btn btn--gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                  <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+                </svg>
+                <span>คัดลอกคำอ้างอิง</span>
+              </button>
+
+              <a href="https://jiloo271.github.io/inventor-lab/" target="_blank" rel="noopener noreferrer" class="btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <span>เยี่ยมชม Inventor Lab</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <p style="margin: 0;">อัปเดตล่าสุด: <span class="num">2026-12-10</span> | หัวข้ออ้างอิง: <span class="num">P-02</span></p>
+      <p style="margin: 0;">
+        อัปเดตล่าสุด: <span class="num">2026-12-10</span> |
+        หัวข้ออ้างอิง: <span class="num">P-02</span> |
+        สร้างสรรค์โดย <strong style="color: var(--gold);">ป๋อ จิรายุ</strong>
+      </p>
       <a href="llms.txt">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
@@ -972,6 +1384,7 @@
       ----------------------------- */
       const copyBtn = document.getElementById("copyProblemBtn");
       const copyFullBtn = document.getElementById("copyFullBtn");
+      const copyCitationBtn = document.getElementById("copyCitationBtn");
       const statusEl = document.getElementById("copyStatus");
       const articleEl = document.getElementById("problem-p2");
       const solutionEl = document.getElementById("solution-p2");
@@ -1011,7 +1424,7 @@
         return ok;
       }
 
-      async function copyText(text, triggerBtn) {
+      async function copyText(text, triggerBtn, customSuccessMsg) {
         const cleanText = (text || "").trim();
         if (!cleanText) {
           showToast("ไม่พบข้อความสำหรับคัดลอก", true);
@@ -1031,8 +1444,8 @@
         }
 
         if (success) {
-          showToast("คัดลอกข้อความเรียบร้อยแล้ว", false);
-          if (triggerBtn) {
+          showToast(customSuccessMsg || "คัดลอกข้อความเรียบร้อยแล้ว", false);
+          if (triggerBtn && !triggerBtn.classList.contains("btn--gold")) {
             triggerBtn.classList.add("btn--success");
             setTimeout(function () {
               triggerBtn.classList.remove("btn--success");
@@ -1045,18 +1458,45 @@
 
       if (copyBtn && articleEl) {
         copyBtn.addEventListener("click", function () {
-          copyText(articleEl.innerText, copyBtn);
+          copyText(articleEl.innerText, copyBtn, "คัดลอกข้อความโจทย์ P-02 เรียบร้อยแล้ว");
         });
       }
 
       if (copyFullBtn && articleEl && solutionEl) {
         copyFullBtn.addEventListener("click", function () {
-          copyText(articleEl.innerText + "\n\n" + solutionEl.innerText, copyFullBtn);
+          copyText(
+            articleEl.innerText + "\n\n" + solutionEl.innerText + "\n\nเครดิต: ป๋อ จิรายุ (Inventor Lab)",
+            copyFullBtn,
+            "คัดลอกเนื้อหา P-02 ทั้งหมดเรียบร้อยแล้ว"
+          );
+        });
+      }
+
+      if (copyCitationBtn) {
+        copyCitationBtn.addEventListener("click", function () {
+          const citation = "ป๋อ จิรายุ (2026). P-02 — Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane. Inventor Lab. https://jiloo271.github.io/P2/";
+          copyText(citation, copyCitationBtn, "คัดลอกคำอ้างอิงของ ป๋อ จิรายุ เรียบร้อยแล้ว");
         });
       }
 
       /* -----------------------------
-         3. Interactive Affine Chart Visualizer
+         3. Interactive Credit Spotlight
+      ----------------------------- */
+      const creditSpotlight = document.getElementById("creditSpotlight");
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (creditSpotlight && !prefersReducedMotion) {
+        creditSpotlight.addEventListener("pointermove", function (evt) {
+          const rect = creditSpotlight.getBoundingClientRect();
+          const xPct = ((evt.clientX - rect.left) / rect.width) * 100;
+          const yPct = ((evt.clientY - rect.top) / rect.height) * 100;
+          creditSpotlight.style.setProperty("--mx", xPct.toFixed(1) + "%");
+          creditSpotlight.style.setProperty("--my", yPct.toFixed(1) + "%");
+        }, { passive: true });
+      }
+
+      /* -----------------------------
+         4. Interactive Affine Chart Visualizer
       ----------------------------- */
       const canvas = document.getElementById("affineCanvas");
       const slider = document.getElementById("homotopySlider");
@@ -1083,7 +1523,6 @@
       };
 
       const WORLD_LIMIT = 1.25;
-      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function computeF(x, y) {
         const b = x * (x * x - 3 * y * y);
@@ -1178,7 +1617,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Boundary of V using exact polar formula r(theta)
+        // Boundary of V
         ctx.beginPath();
         const steps = 360;
         for (let i = 0; i <= steps; i++) {
@@ -1196,7 +1635,7 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // 6 Triple-root cusp points on unit circle
+        // 6 Triple-root cusp points
         const cuspAngles = [
           Math.PI / 6, Math.PI / 2, (5 * Math.PI) / 6,
           (7 * Math.PI) / 6, (3 * Math.PI) / 2, (11 * Math.PI) / 6
@@ -1216,7 +1655,7 @@
         ctx.arc(half, half, 3, 0, Math.PI * 2);
         ctx.fill();
 
-        // Radial contraction line from (x,y) to (0,0)
+        // Radial contraction segment
         const basePt = toCanvas(state.x, state.y, size);
         const hx = (1 - state.s) * state.x;
         const hy = (1 - state.s) * state.y;
@@ -1338,7 +1777,6 @@
           if (!startTime) startTime = ts;
           const elapsed = ts - startTime;
           const progress = Math.min(1, elapsed / duration);
-          // Smooth easeInOut
           state.s = progress < 0.5
             ? 2 * progress * progress
             : 1 - Math.pow(-2 * progress + 2, 2) / 2;
