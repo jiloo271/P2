@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทเรียนคณิตศาสตร์ 12 หมวดหมู่และพจนานุกรม | POR JIRAYU</title>
+  <meta name="description" content="บทเรียนคณิตศาสตร์ 12 สาขา (Algebra ถึง Topology) ครบ 10 ขั้นตอน พร้อมพจนานุกรมคณิตศาสตร์ ไทย-อังกฤษ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="author" content="ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080D19" />
+  <link rel="canonical" href="https://jiloo271.github.io/P2/learn.html" />
+
+  <meta property="og:title" content="บทเรียนคณิตศาสตร์ 12 หมวดหมู่และพจนานุกรม | POR JIRAYU" />
+  <meta property="og:description" content="เรียนรู้หลักการ นิยาม ที่มาของสูตร การพิสูจน์ และแบบฝึกหัดทั้ง 12 สาขาคณิตศาสตร์" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiloo271.github.io/P2/learn.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="learn">
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="progress-track" aria-hidden="true"><div id="readingProgress" class="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">PJ</span>
+        <span class="brand-text">
+          <span class="brand-title">POR JIRAYU</span>
+          <span class="brand-sub">MATHEMATICAL PRINCIPLES</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="เปิดเมนูนำทาง">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav id="primaryNav" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-item">หน้าแรก</a>
+        <a href="principles.html" class="nav-item">หลักการของป๋อ</a>
+        <a href="learn.html" class="nav-item is-active" aria-current="page">บทเรียน &amp; พจนานุกรม</a>
+        <a href="p-02.html" class="nav-item">ผลงานวิจัย &amp; P-02</a>
+        <a href="lab.html" class="nav-item">Proof Lab</a>
+        <a href="about.html" class="nav-item">ผู้สร้าง</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-header">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <span class="badge badge--green en">12 MATHEMATICAL DOMAINS</span>
+        <a href="#dictionary" class="badge badge--purple" style="text-decoration:none;">ข้ามไปพจนานุกรมคณิตศาสตร์ &darr;</a>
+      </div>
+      <h1>บทเรียนคณิตศาสตร์ (Learn Mathematics)</h1>
+      <p>ทุกบทเรียนจัดโครงสร้างครบ 10 ขั้นตอน ตั้งแต่นิยาม ที่มาของสูตร ตัวอย่าง การพิสูจน์ ข้อผิดพลาดที่พบบ่อย จนถึงแบบฝึกหัดพร้อมเฉลย</p>
+    </div>
+
+    <div class="lesson-layout" style="margin-bottom:2rem;">
+      <aside class="lesson-sidebar" aria-label="หมวดหมู่บทเรียน 12 สาขา">
+        <div class="en" style="font-size:0.8rem; color:var(--gold); font-weight:700; padding:0.2rem 0.5rem 0.5rem; letter-spacing:0.06em;">SELECT TOPIC (12)</div>
+        <div id="lessonNavList"></div>
+      </aside>
+      <article id="lessonContent" class="card" style="margin-bottom:0;" aria-live="polite"></article>
+    </div>
+
+    <section id="dictionary" class="card" aria-labelledby="dict-h2">
+      <h2 id="dict-h2" class="section-heading">พจนานุกรมคณิตศาสตร์ (Mathematical Dictionary — TH / EN)</h2>
+      <p style="color:var(--text-muted); margin-top:0;">คำศัพท์สำคัญทางพีชคณิต ทอพอโลยี และเรขาคณิตโปรเจกทีฟ พร้อมตัวอย่างสมการประกอบ</p>
+      <div class="field" style="max-width:460px; margin-bottom:1.1rem;">
+        <label for="dictSearch">ค้นหาคำศัพท์</label>
+        <input type="search" id="dictSearch" class="input" placeholder="เช่น Discriminant, Homotopy, รากจริง, Contractible..." />
+      </div>
+      <div id="dictionaryGrid" class="grid-2"></div>
+    </section>
+
+    <section class="signature-frame" aria-label="เครดิตผู้สร้างแพลตฟอร์ม">
+      <div class="signature-inner">
+        <div class="signature-grid">
+          <div>
+            <div class="sig-eyebrow">Created &amp; Developed by</div>
+            <p class="sig-en">POR JIRAYU KUMSUWANWONG</p>
+            <p class="sig-th">ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
+            <div class="sig-tagline">THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.</div>
+          </div>
+          <div class="btn-row">
+            <a href="p-02.html" class="btn btn--gold">ศึกษาผลงาน P-02</a>
+            <a href="lab.html" class="btn btn--purple">ทดลองใน Proof Lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">POR JIRAYU<span>MATHEMATICAL PRINCIPLES</span></div>
+        <div class="footer-credit">
+          Created &amp; Developed by <strong>ป๋อ จิรายุ คุ้มสุวรรณวงค์</strong><br />
+          <span class="en" style="font-size:0.82rem;">&copy; 2026 POR JIRAYU. All Rights Reserved.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="principles.html">Principles</a>
+        <a href="learn.html">Learn</a>
+        <a href="p-02.html">P-02</a>
+        <a href="lab.html">Proof Lab</a>
+        <a href="about.html">About</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

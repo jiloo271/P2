@@ -1,79 +1,50 @@
-P-02: Real Root Classification of a Parameterized Cubic 
+# POR JIRAYU — MATHEMATICAL PRINCIPLES
 
-A mathematical note studying the real roots of a parameterized depressed cubic and the topology of its three-real-root region in the real projective plane.
+**หลักการคณิตศาสตร์ โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์**
 
-Creator 
+> "Understand the Principle. Prove the Truth. Build New Ideas."
 
-Created by ป๋อ จิรายุ
+Live URL: https://jiloo271.github.io/P2/
 
-Project: porhacg
+## Project Structure (Multi-Page Architecture)
 
-1. Main Equation 
+```text
+P2/
+├── index.html          # หน้าแรก (Home)
+├── principles.html     # หลักการของป๋อ 6 ประการ
+├── learn.html          # บทเรียนคณิตศาสตร์ 12 หมวดหมู่ + พจนานุกรม (#dictionary)
+├── p-02.html           # คลังผลงานคณิตศาสตร์ + บทพิสูจน์ P-02 และแบบจำลอง Affine Chart
+├── lab.html            # Proof Laboratory (7 เครื่องมือโต้ตอบ)
+├── about.html          # เกี่ยวกับผู้สร้าง ป๋อ จิรายุ คุ้มสุวรรณวงค์
+├── sitemap.xml         # แผนผังเว็บไซต์ครบทุกหน้า
+├── robots.txt          # กติกาการเก็บข้อมูลสำหรับ Search Engine
+├── llms.txt            # เอกสารสรุปสำหรับ AI/LLM
+├── README.md           # เอกสารโครงการ
+└── assets/
+    ├── styles.css      # Design System กลาง
+    └── app.js          # โมดูลข้อมูล บทเรียน Canvas และเครื่องมือคำนวณ
+```
 
-We study the cubic equation
+## Local Preview (Termux / Linux / Desktop)
 
-[ p^3+(a^2+m^2-c^2)p+a(a^2-3m^2)=0, ]
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
 
-where (a,m,c,p\in\mathbb R) and ((a,m,c)\ne(0,0,0)).
+เปิดเบราว์เซอร์ไปที่ `http://127.0.0.1:8765/`
 
-Define
+## Limitations
 
-[ A=a^2+m^2-c^2,\qquad B=a(a^2-3m^2). ]
+- เครื่องมือคำนวณเชิงตัวเลขทำงานด้วย IEEE 754 Double Precision สำหรับพหุนามดีกรี 1–3
+- Proof Assistant เป็นเครื่องมือช่วยตรวจสอบโครงสร้างการให้เหตุผลและทดสอบตัวอย่างโต้แย้งเชิงตัวเลข ไม่ใช่ Formal Theorem Prover
+- การมี SEO Metadata, `sitemap.xml` และ `llms.txt` ช่วยจัดระเบียบข้อมูลให้ชัดเจนขึ้น แต่ไม่ได้รับประกันอันดับการค้นหาหรือการเก็บข้อมูลของทุกระบบ AI
 
-The equation becomes
+## Creator Credit
 
-[ p^3+Ap+B=0. ]
+Created & Developed by  
+**POR JIRAYU KUMSUWANWONG**  
+**ป๋อ จิรายุ คุ้มสุวรรณวงค์**
 
-2. Discriminant 
+*THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.*
 
-The discriminant is
-
-[ \Delta=-4A^3-27B^2. ]
-
-Condition Distinct real roots (\Delta>0) 3 (\Delta<0) 1 (\Delta=0,\ (A,B)\ne(0,0)) 2 (A=B=0) 1 (triple root) 3. Three-Real-Root Region 
-
-[ c^2>a^2+m^2+ 3\left(\frac{|a(a^2-3m^2)|}{2}\right)^{2/3}. ]
-
-4. Triple-Root Parameter Points 
-
-The condition (A=B=0) gives six points in the real projective parameter plane:
-
-[ [0:1:1],\quad [0:1:-1], ]
-
-[ [\sqrt3:1:2],\quad [\sqrt3:1:-2], ]
-
-[ [-\sqrt3:1:2],\quad [-\sqrt3:1:-2]. ]
-
-At these points, the cubic has a triple root at (p=0).
-
-5. Topological Result 
-
-Let
-
-[ \mathcal R_3= {[a:m:c]\in\mathbb{RP}^2:\Delta>0}. ]
-
-Using the affine coordinates (x=a/c,\ y=m/c), the three-real-root region is represented by
-
-[ V=\left{(x,y)\in\mathbb R^2: x^2+y^2+ 3\left(\frac{|x(x^2-3y^2)|}{2}\right)^{2/3}<1 \right}. ]
-
-This region is star-shaped with respect to the origin. The straight-line contraction to the origin proves that it is contractible. Therefore, (\mathcal R_3) is contractible in (\mathbb{RP}^2).
-
-6. Scope and Limitations 
-
-This note establishes results for the specific cubic family stated above. The root classification follows from standard discriminant theory. The topological conclusion follows from the explicit affine description and star-shaped contraction.
-
-This project does not claim that the general theory of cubic discriminants or contractibility is new. Any claim of research novelty would require a separate literature review.
-
-7. Project Files index.html — Main project page. llms.txt — Structured project information for AI-assisted discovery and interpretation. README.md — Project overview and mathematical summary. 8. Website 
-
-https://jiloo271.github.io/P2/
-
-Replace this URL if the actual deployment address is different.
-
-Credits 
-
-Created by ป๋อ จิรายุ
-Project: porhacg
-
-© 2026 ป๋อ จิรายุ. All rights reserved.
-
+© 2026 POR JIRAYU. All Rights Reserved.

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P-02 — Real Root Classification and Contractibility in RP² | ป๋อ จิรายุ คุ้มสุวรรณวงค์</title>
+  <meta name="description" content="P-02: การจำแนกจำนวนรากจริงของสมการกำลังสาม p³ + (a²+m²-c²)p + a(a²-3m²) = 0 ด้วย Discriminant และบทพิสูจน์ Contractibility ใน RP² โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="author" content="ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080D19" />
+  <link rel="canonical" href="https://jiloo271.github.io/P2/p-02.html" />
+
+  <meta property="og:title" content="P-02 — Real Root Classification and Contractibility in RP²" />
+  <meta property="og:description" content="บทพิสูจน์การจำแนกรากจริงด้วย Discriminant และ Contractibility ใน RP² พร้อมแบบจำลอง Affine Chart โดย ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jiloo271.github.io/P2/p-02.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "identifier": "P-02",
+    "headline": "Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane",
+    "description": "A mathematical proof note studying the real roots of p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0 and proving contractibility of the three-real-root region in RP2.",
+    "inLanguage": ["th", "en"],
+    "url": "https://jiloo271.github.io/P2/p-02.html",
+    "dateModified": "2026-12-10",
+    "author": {
+      "@type": "Person",
+      "name": "ป๋อ จิรายุ คุ้มสุวรรณวงค์",
+      "alternateName": "POR JIRAYU KUMSUWANWONG"
+    }
+  }
+  </script>
+</head>
+<body data-page="p-02">
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="progress-track" aria-hidden="true"><div id="readingProgress" class="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">PJ</span>
+        <span class="brand-text">
+          <span class="brand-title">POR JIRAYU</span>
+          <span class="brand-sub">MATHEMATICAL PRINCIPLES</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="เปิดเมนูนำทาง">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav id="primaryNav" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-item">หน้าแรก</a>
+        <a href="principles.html" class="nav-item">หลักการของป๋อ</a>
+        <a href="learn.html" class="nav-item">บทเรียน &amp; พจนานุกรม</a>
+        <a href="p-02.html" class="nav-item is-active" aria-current="page">ผลงานวิจัย &amp; P-02</a>
+        <a href="lab.html" class="nav-item">Proof Lab</a>
+        <a href="about.html" class="nav-item">ผู้สร้าง</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-header">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <span class="badge badge--gold en">PROJECT ID: P-02</span>
+        <span class="badge badge--purple en">Status: Under Review</span>
+        <span class="badge badge--green">ผู้สร้าง: ป๋อ จิรายุ คุ้มสุวรรณวงค์</span>
+      </div>
+      <h1 class="en" style="font-size:clamp(1.38rem,3.6vw,2.1rem);">
+        Real Root Classification and Contractibility of a Cubic Discriminant Region in the Real Projective Plane
+      </h1>
+      <p>คลังผลงานคณิตศาสตร์และบันทึกการพิสูจน์ P-02 ฉบับสมบูรณ์ พร้อมแบบจำลอง Affine Chart และการหดตัวแบบ Homotopy</p>
+    </div>
+
+    <section class="card" aria-labelledby="archive-h2">
+      <h2 id="archive-h2" class="section-heading">คลังผลงานคณิตศาสตร์ (Mathematical Research Archive)</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="researchSearch">ค้นหาผลงาน (รหัส, ชื่อเรื่อง, คำสำคัญ)</label>
+          <input type="search" id="researchSearch" class="input" placeholder="เช่น P-02, Discriminant, RP2..." />
+        </div>
+        <div class="field">
+          <label for="researchStatusFilter">กรองตามสถานะ</label>
+          <select id="researchStatusFilter" class="select">
+            <option value="all">ทุกสถานะ</option>
+            <option value="Draft">Draft</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Proof Verified">Proof Verified</option>
+            <option value="Published">Published</option>
+          </select>
+        </div>
+      </div>
+      <div id="researchList"></div>
+    </section>
+
+    <article id="p2-problem-block" class="card">
+      <h2 class="section-heading">1. สมการหลักและนิยามตัวแปร (P-02 Statement)</h2>
+      <div class="math-box">
+        $$p^3 + (a^2 + m^2 - c^2)p + a(a^2 - 3m^2) = 0$$
+        <p style="margin:0.35rem 0 0; color:var(--text-muted); font-size:0.92rem;">โดยที่ $a, m, c, p \in \mathbb{R}$ และ $(a, m, c) \neq (0, 0, 0)$</p>
+      </div>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.45rem;">นิยามสัมประสิทธิ์และ Discriminant</h3>
+          <ul style="margin:0; padding-left:1.25rem;">
+            <li>$A = a^2 + m^2 - c^2$</li>
+            <li>$B = a(a^2 - 3m^2)$</li>
+            <li>Depressed Cubic: $p^3 + Ap + B = 0$</li>
+            <li>Discriminant: $\Delta = -4A^3 - 27B^2$</li>
+            <li>รูปกระจาย: $\Delta = -4(a^2 + m^2 - c^2)^3 - 27a^2(a^2 - 3m^2)^2$</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3 style="font-size:1rem; color:var(--gold); margin-bottom:0.45rem;">สิ่งที่ต้องการพิสูจน์</h3>
+          <ol style="margin:0; padding-left:1.25rem;">
+            <li>จำแนกจำนวนรากจริงที่แตกต่างกันด้วยเครื่องหมายของ $\Delta$</li>
+            <li>ตรวจสอบกรณีขอบเขต $\Delta = 0$ และจุดรากสามซ้ำ ($A = B = 0$)</li>
+            <li>พิสูจน์ว่าเซตของจุดใน $\mathbb{R}P^2$ ที่มีรากจริงแตกต่างกัน 3 ค่าเป็น Contractible</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <section class="card" aria-labelledby="p2-viz-h2">
+      <h2 id="p2-viz-h2" class="section-heading">2. แบบจำลอง Affine Chart ($c = 1$) และการหดตัวแบบ Homotopy</h2>
+      <p style="color:var(--text-muted); margin-top:0;">ลากจุด $(x,y) = (a/c, m/c)$ บนกราฟ และปรับค่า $s \in [0,1]$ เพื่อดูเส้นทางหดตัว $H((x,y),s) = ((1-s)x, (1-s)y)$</p>
+
+      <div class="viz-grid">
+        <div class="canvas-box">
+          <canvas id="p2Canvas" class="math-canvas" width="480" height="480" role="img" aria-label="กราฟแบบโต้ตอบของบริเวณ V หกแฉกใน Affine Chart"></canvas>
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:0.65rem; font-size:0.82rem; color:var(--text-muted);">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:5px;"></span>บริเวณ $V$ ($\Delta > 0$)</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:5px;"></span>จุดรากสามซ้ำ 6 จุด</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--purple);margin-right:5px;"></span>จุดหดตัว $H((x,y),s)$</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.85rem;">
+          <div class="subcard">
+            <div style="margin-bottom:0.65rem;"><span id="p2StatusBadge" class="badge badge--green">ภายใน V: รากจริง 3 ค่า (Δ > 0)</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">พิกัด $(x, y)$</span><span id="p2ValXY" class="num">(0.28, 0.22)</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">ค่า $f(x, y)$</span><span id="p2ValF" class="num">0.294</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">Discriminant $\Delta$</span><span id="p2ValDelta" class="num">+3.347</span></div>
+            <div class="metric-row"><span style="color:var(--text-muted);">รากจริง $p$</span><span id="p2ValRoots" class="num">-0.97, 0.01, 0.96</span></div>
+          </div>
+          <div class="subcard">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.45rem; font-size:0.9rem;">
+              <label for="p2HomotopySlider">พารามิเตอร์ Homotopy $s$</label>
+              <span id="p2ValS" class="num" style="color:var(--gold); font-weight:700;">0.00</span>
+            </div>
+            <input type="range" id="p2HomotopySlider" min="0" max="1" step="0.01" value="0" style="width:100%; accent-color:var(--gold);" />
+            <div class="btn-row" style="margin-top:0.75rem;">
+              <button type="button" id="p2AnimateBtn" class="btn btn--gold btn--sm">จำลองการหดตัว</button>
+              <button type="button" id="p2ResetBtn" class="btn btn--sm">รีเซ็ตจุด</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article id="p2-solution-block" class="card">
+      <h2 class="section-heading">3. บทพิสูจน์อย่างละเอียด (Proof &amp; Classification)</h2>
+
+      <h3 style="color:var(--gold);">3.1 การจำแนกจำนวนรากจริง</h3>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="subcard"><span class="badge badge--green en">Δ &gt; 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>3 ค่า</strong></p></div>
+        <div class="subcard"><span class="badge badge--pink en">Δ &lt; 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>1 ค่า</strong> (และรากเชิงซ้อนสังยุค 2 ค่า)</p></div>
+        <div class="subcard"><span class="badge badge--gold en">Δ = 0, (A,B) ≠ (0,0)</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>2 ค่า</strong></p></div>
+        <div class="subcard"><span class="badge badge--purple en">A = B = 0</span><p style="margin:0.45rem 0 0;">มีรากจริงแตกต่างกัน <strong>1 ค่า</strong> (รากสามซ้ำ $p = 0$)</p></div>
+      </div>
+
+      <h3 style="color:var(--gold);">3.2 เงื่อนไขของบริเวณสามรากจริง</h3>
+      <div class="math-box">$$c^2 > a^2 + m^2 + 3\left(\frac{|a(a^2 - 3m^2)|}{2}\right)^{2/3}$$</div>
+
+      <h3 style="color:var(--gold);">3.3 จุดรากสามซ้ำ 6 จุด และเงื่อนไข $c \neq 0$ ใน $\mathbb{R}P^2$</h3>
+      <div class="math-box math-box--gold">
+        $$[0:1:1], \quad [0:1:-1], \quad [\sqrt{3}:1:2], \quad [\sqrt{3}:1:-2], \quad [-\sqrt{3}:1:2], \quad [-\sqrt{3}:1:-2]$$
+      </div>
+      <p>หาก $c = 0$ และ $(a,m,c) \neq (0,0,0)$ จะได้ $A = a^2 + m^2 > 0$ ทำให้ $\Delta = -4A^3 - 27B^2 < 0$ ดังนั้นทุกจุดที่ $\Delta \ge 0$ ต้องมี $c \neq 0$ จึงใช้ Affine Chart $c \neq 0$ ได้</p>
+
+      <h3 style="color:var(--gold);">3.4 การแปลงเป็น Affine Chart และบทพิสูจน์ Contractibility</h3>
+      <p>กำหนด $x = a/c$ และ $y = m/c$ จะได้เซตภาพใน $\mathbb{R}^2$:</p>
+      <div class="math-box">$$V = \left\{ (x, y) \in \mathbb{R}^2 : x^2 + y^2 + 3\left(\frac{|x(x^2 - 3y^2)|}{2}\right)^{2/3} < 1 \right\}$$</div>
+      <p>สำหรับทุก $t \in [0, 1]$ ฟังก์ชันด้านซ้ายมีสมบัติ Homogeneous ดีกรี 2:</p>
+      <div class="math-box">$$f(tx, ty) = t^2 f(x, y)$$</div>
+      <p>ดังนั้นเมื่อ $(x, y) \in V$ จะได้ $(tx, ty) \in V$ ทุก $t \in [0, 1]$ ทำให้ $V$ เป็น Star-shaped set รอบจุดกำเนิด กำหนด Homotopy:</p>
+      <div class="math-box math-box--green">
+        $$H((x, y), s) = ((1 - s)x, (1 - s)y), \qquad s \in [0, 1]$$
+        <p style="margin:0.4rem 0 0;">เป็นการหด $V$ เข้าสู่จุดกำเนิดอย่างต่อเนื่อง จึงสรุปได้ว่า $R_3 = \{[a:m:c] \in \mathbb{R}P^2 : \Delta(a,m,c) > 0\}$ เป็น <strong>Contractible</strong></p>
+      </div>
+
+      <div class="subcard" style="margin-bottom:1rem;">
+        <strong>สถานะเอกสาร:</strong> <span class="badge badge--purple en">Under Review</span> |
+        <strong>ผู้จัดทำ:</strong> ป๋อ จิรายุ คุ้มสุวรรณวงค์ |
+        <strong>ขอบเขต:</strong> พารามิเตอร์จำนวนจริง $(a,m,c) \neq (0,0,0)$
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="copyP2ProblemBtn" class="btn btn--purple">คัดลอกโจทย์ P-02</button>
+        <button type="button" id="copyP2FullBtn" class="btn">คัดลอกบทพิสูจน์ทั้งหมด</button>
+        <button type="button" id="copyP2CitationBtn" class="btn btn--gold">คัดลอกคำอ้างอิง</button>
+      </div>
+    </article>
+
+    <section class="signature-frame" aria-label="เครดิตผู้สร้างแพลตฟอร์ม">
+      <div class="signature-inner">
+        <div class="signature-grid">
+          <div>
+            <div class="sig-eyebrow">Created &amp; Developed by</div>
+            <p class="sig-en">POR JIRAYU KUMSUWANWONG</p>
+            <p class="sig-th">ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
+            <div class="sig-tagline">THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.</div>
+          </div>
+          <div class="btn-row">
+            <a href="lab.html" class="btn btn--gold">ทดลองคำนวณใน Lab</a>
+            <a href="about.html" class="btn btn--purple">เกี่ยวกับผู้สร้าง</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">POR JIRAYU<span>MATHEMATICAL PRINCIPLES</span></div>
+        <div class="footer-credit">
+          Created &amp; Developed by <strong>ป๋อ จิรายุ คุ้มสุวรรณวงค์</strong><br />
+          <span class="en" style="font-size:0.82rem;">&copy; 2026 POR JIRAYU. All Rights Reserved.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="principles.html">Principles</a>
+        <a href="learn.html">Learn</a>
+        <a href="p-02.html">P-02</a>
+        <a href="lab.html">Proof Lab</a>
+        <a href="about.html">About</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

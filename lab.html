@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Laboratory &amp; Interactive Math Tools | POR JIRAYU</title>
+  <meta name="description" content="ห้องทดลองคณิตศาสตร์: Equation Explorer, Polynomial Visualizer, Root Classifier, Step-by-Step Solver, Discriminant Calculator, Proof Assistant และ Math Notebook" />
+  <meta name="author" content="ป๋อ จิรายุ คุ้มสุวรรณวงค์" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080D19" />
+  <link rel="canonical" href="https://jiloo271.github.io/P2/lab.html" />
+
+  <meta property="og:title" content="Proof Laboratory &amp; Interactive Math Tools | POR JIRAYU" />
+  <meta property="og:description" content="เครื่องมือวิเคราะห์สมการ พล็อตกราฟพหุนาม คำนวณ Discriminant ทดสอบตัวอย่างโต้แย้ง และบันทึกบทพิสูจน์" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jiloo271.github.io/P2/lab.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="lab">
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="progress-track" aria-hidden="true"><div id="readingProgress" class="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">PJ</span>
+        <span class="brand-text">
+          <span class="brand-title">POR JIRAYU</span>
+          <span class="brand-sub">MATHEMATICAL PRINCIPLES</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="เปิดเมนูนำทาง">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav id="primaryNav" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-item">หน้าแรก</a>
+        <a href="principles.html" class="nav-item">หลักการของป๋อ</a>
+        <a href="learn.html" class="nav-item">บทเรียน &amp; พจนานุกรม</a>
+        <a href="p-02.html" class="nav-item">ผลงานวิจัย &amp; P-02</a>
+        <a href="lab.html" class="nav-item is-active" aria-current="page">Proof Lab</a>
+        <a href="about.html" class="nav-item">ผู้สร้าง</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-header">
+      <span class="badge badge--gold en">INTERACTIVE MATHEMATICS &bull; 7 WORKING TOOLS</span>
+      <h1>ห้องทดลองการพิสูจน์และเครื่องมือวิเคราะห์ (Proof Laboratory)</h1>
+      <p>วิเคราะห์โครงสร้างสมการ พล็อตกราฟพหุนาม จำแนกรากจริง คำนวณ Discriminant ตรวจสอบบทพิสูจน์ และบันทึกโน้ตคณิตศาสตร์</p>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>ข้อจำกัดของเครื่องมือ:</strong> เครื่องมือคำนวณทำงานแบบ Frontend ด้วย IEEE 754 Double Precision สำหรับพหุนามดีกรี 1–3 สัมประสิทธิ์จำนวนจริง ส่วน <strong>Proof Assistant</strong> เป็นเครื่องมือช่วยตรวจสอบโครงสร้างและสุ่มหาตัวอย่างโต้แย้งเชิงตัวเลข ไม่ใช่ Formal Theorem Prover อัตโนมัติ
+    </div>
+
+    <div class="chip-bar" role="tablist" aria-label="เลือกเครื่องมือใน Proof Laboratory">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-lab-tab="explorer">1. Equation Explorer &amp; Solver</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="visualizer">2. Polynomial Visualizer</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="discriminant">3. Discriminant Calculator</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="proof-checker">4. Proof Assistant &amp; Counterexample</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-lab-tab="notebook">5. Math Notebook &amp; Proof Notes</button>
+    </div>
+
+    <section id="lab-explorer" class="lab-panel is-active card">
+      <h2 class="section-heading">Equation Explorer, Root Classifier &amp; Step-by-Step Solver</h2>
+      <p style="color:var(--text-muted); margin-top:0;">กรอกสัมประสิทธิ์ของ <span class="en">c₃x³ + c₂x² + c₁x + c₀ = 0</span></p>
+      <div class="field-grid">
+        <div class="field"><label for="eqC3">c₃ (x³)</label><input type="number" step="any" id="eqC3" class="input num" value="1" /></div>
+        <div class="field"><label for="eqC2">c₂ (x²)</label><input type="number" step="any" id="eqC2" class="input num" value="0" /></div>
+        <div class="field"><label for="eqC1">c₁ (x)</label><input type="number" step="any" id="eqC1" class="input num" value="-3" /></div>
+        <div class="field"><label for="eqC0">c₀ (ค่าคงที่)</label><input type="number" step="any" id="eqC0" class="input num" value="1" /></div>
+      </div>
+      <div class="btn-row" style="margin-bottom:1.1rem;">
+        <button type="button" id="runSolverBtn" class="btn btn--gold">วิเคราะห์และแสดงวิธีทำทีละขั้น</button>
+        <button type="button" class="btn btn--sm" data-preset="1,0,-3,1">x³ - 3x + 1 = 0</button>
+        <button type="button" class="btn btn--sm" data-preset="1,-3,0,4">x³ - 3x² + 4 = 0</button>
+        <button type="button" class="btn btn--sm" data-preset="0,1,-5,6">x² - 5x + 6 = 0</button>
+      </div>
+      <div id="solverOutput" class="grid-2"></div>
+    </section>
+
+    <section id="lab-visualizer" class="lab-panel card">
+      <h2 class="section-heading">Polynomial Visualizer</h2>
+      <p style="color:var(--text-muted); margin-top:0;">แสดงเส้นโค้งพหุนาม รากจริง (จุดเขียว) และจุดวิกฤต f'(x) = 0 (จุดทอง)</p>
+      <div class="field-grid">
+        <div class="field"><label for="vizC3">c₃</label><input type="number" step="any" id="vizC3" class="input num" value="1" /></div>
+        <div class="field"><label for="vizC2">c₂</label><input type="number" step="any" id="vizC2" class="input num" value="0" /></div>
+        <div class="field"><label for="vizC1">c₁</label><input type="number" step="any" id="vizC1" class="input num" value="-3" /></div>
+        <div class="field"><label for="vizC0">c₀</label><input type="number" step="any" id="vizC0" class="input num" value="1" /></div>
+        <div class="field"><label for="vizRange">ขอบเขตแกน X</label><input type="range" id="vizRange" min="2" max="15" step="0.5" value="5" style="width:100%; accent-color:var(--gold); margin-top:0.65rem;" /></div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="polyCanvas" class="math-canvas" width="760" height="475" role="img" aria-label="กราฟพหุนามพร้อมรากจริงและจุดวิกฤต"></canvas>
+      </div>
+      <div id="vizSummary" style="margin-top:0.85rem; color:var(--text-muted); font-size:0.93rem;"></div>
+    </section>
+
+    <section id="lab-discriminant" class="lab-panel card">
+      <h2 class="section-heading">Discriminant Calculator</h2>
+      <div class="field" style="max-width:380px; margin-bottom:1rem;">
+        <label for="discMode">เลือกประเภทสมการ</label>
+        <select id="discMode" class="select">
+          <option value="p02">สมการ P-02: p³ + (a²+m²-c²)p + a(a²-3m²) = 0</option>
+          <option value="cubic">สมการกำลังสามทั่วไป: ax³ + bx² + cx + d = 0</option>
+          <option value="quadratic">สมการกำลังสอง: ax² + bx + c = 0</option>
+        </select>
+      </div>
+      <div id="discInputs" class="field-grid"></div>
+      <button type="button" id="calcDiscBtn" class="btn btn--gold">คำนวณ Discriminant</button>
+      <div id="discResult" style="margin-top:1rem;"></div>
+    </section>
+
+    <section id="lab-proof-checker" class="lab-panel card">
+      <h2 class="section-heading">Proof Assistant &amp; Counterexample Tester</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3 style="margin-bottom:0.5rem; color:var(--gold);">1. เช็กลิสต์ตรวจสอบโครงสร้างบทพิสูจน์</h3>
+          <div id="proofChecklist" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+          <div id="proofScoreBox" class="math-box math-box--gold" style="margin-top:0.9rem; margin-bottom:0;"></div>
+        </div>
+        <div class="subcard">
+          <h3 style="margin-bottom:0.5rem; color:var(--gold);">2. ตัวทดสอบตัวอย่างโต้แย้งเชิงตัวเลข</h3>
+          <div class="field" style="margin-bottom:0.75rem;">
+            <label for="claimSelect">เลือกสมมติฐานทดสอบ</label>
+            <select id="claimSelect" class="select">
+              <option value="prime_euler">n² + n + 41 เป็นจำนวนเฉพาะสำหรับทุก n ≥ 0</option>
+              <option value="cubic_c_zero">ใน P-02 ถ้า c = 0 และ (a,m) ≠ (0,0) จะได้ Δ &lt; 0 เสมอ</option>
+              <option value="am_gm">สำหรับทุก x &gt; 0, x + 1/x ≥ 2</option>
+              <option value="square_gt">สำหรับทุกจำนวนจริง x, x² &gt; x</option>
+            </select>
+          </div>
+          <button type="button" id="runCounterexampleBtn" class="btn btn--purple btn--sm">รันการทดสอบหาตัวอย่างโต้แย้ง</button>
+          <div id="counterexampleResult" style="margin-top:0.85rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-notebook" class="lab-panel card">
+      <h2 class="section-heading">Mathematical Notebook &amp; Proof Notes</h2>
+      <p style="color:var(--text-muted); margin-top:0;">บันทึกสมการและร่างบทพิสูจน์ลงในเบราว์เซอร์ (<code>localStorage</code>) พร้อมส่งออกเป็นไฟล์ <code>.md</code></p>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3 style="margin-bottom:0.6rem; color:var(--gold);">เพิ่มบันทึกใหม่</h3>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label for="noteTitle">หัวข้อบันทึก</label>
+            <input type="text" id="noteTitle" class="input" placeholder="เช่น ข้อสังเกตขอบเขต Δ = 0 ของ P-02" />
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="noteType">ประเภท</label>
+              <select id="noteType" class="select">
+                <option value="Math Notebook">Math Notebook</option>
+                <option value="Proof Notes">Proof Notes</option>
+                <option value="Counterexample">Counterexample</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="noteStatus">สถานะเหตุผล</label>
+              <select id="noteStatus" class="select">
+                <option value="Hypothesis">Hypothesis</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Verified">Verified</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0.75rem;">
+            <label for="noteBody">รายละเอียด / สมการ / ขั้นตอน</label>
+            <textarea id="noteBody" class="textarea" placeholder="พิมพ์แนวคิดหรือขั้นตอนการพิสูจน์..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="saveNoteBtn" class="btn btn--gold btn--sm">บันทึกโน้ต</button>
+            <button type="button" id="exportNotesBtn" class="btn btn--sm">ส่งออก (.md)</button>
+          </div>
+        </div>
+        <div class="subcard">
+          <h3 style="margin-bottom:0.6rem; color:var(--gold);">รายการบันทึก (<span id="noteCount" class="num">0</span>)</h3>
+          <div id="notesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="signature-frame" aria-label="เครดิตผู้สร้างแพลตฟอร์ม">
+      <div class="signature-inner">
+        <div class="signature-grid">
+          <div>
+            <div class="sig-eyebrow">Created &amp; Developed by</div>
+            <p class="sig-en">POR JIRAYU KUMSUWANWONG</p>
+            <p class="sig-th">ป๋อ จิรายุ คุ้มสุวรรณวงค์</p>
+            <div class="sig-tagline">THINK BEYOND FORMULAS. PROVE BEYOND DOUBT.</div>
+          </div>
+          <div class="btn-row">
+            <a href="p-02.html" class="btn btn--gold">ดูผลงาน P-02</a>
+            <a href="learn.html" class="btn btn--purple">บทเรียนคณิตศาสตร์</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">POR JIRAYU<span>MATHEMATICAL PRINCIPLES</span></div>
+        <div class="footer-credit">
+          Created &amp; Developed by <strong>ป๋อ จิรายุ คุ้มสุวรรณวงค์</strong><br />
+          <span class="en" style="font-size:0.82rem;">&copy; 2026 POR JIRAYU. All Rights Reserved.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="principles.html">Principles</a>
+        <a href="learn.html">Learn</a>
+        <a href="p-02.html">P-02</a>
+        <a href="lab.html">Proof Lab</a>
+        <a href="about.html">About</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
