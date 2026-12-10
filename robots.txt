@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jiloo271.github.io/inventor-lab/sitemap.xml
+Sitemap: https://jiloo271.github.io/P2/sitemap.xml
